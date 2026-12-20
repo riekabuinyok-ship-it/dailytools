@@ -1,0 +1,25 @@
+import type { Metadata } from "next";
+import { PageHeader } from "@/components/page-header";
+export const metadata: Metadata = { title: "Cookie Policy", description: "How DailyTools uses cookies and local storage.", alternates: { canonical: "/cookie-policy" } };
+export default function CookiePage() {
+  return (
+    <div>
+      <PageHeader eyebrow="Legal" title="Cookie Policy" description="Draft for legal review. What we store in your browser and why." />
+      <div className="mx-auto max-w-3xl px-4 py-12">
+        <div className="surface prose p-6 sm:p-10">
+          <h2>What we use</h2>
+          <ul>
+            <li><strong>Essential:</strong> a secure, HttpOnly session cookie for administrator login (only set when signing in, never for ordinary visitors).</li>
+            <li><strong>Preferences (local storage):</strong> theme choice, saved wheel entries, baby-name favourites and an anonymous random session ID for tool-usage counts. Stored on your device only.</li>
+            <li><strong>Analytics (if configured):</strong> Google Analytics cookies that measure aggregated traffic.</li>
+            <li><strong>Advertising (if configured):</strong> Google AdSense cookies, including personalized-advertising cookies used by Google and partners.</li>
+          </ul>
+          <h2>Controlling cookies</h2>
+          <p>You can block or delete cookies in your browser settings at any time. Blocking analytics/advertising cookies will not affect tool functionality. Clearing local storage removes saved preferences (theme, wheel entries, favourites).</p>
+          <h2>More information</h2>
+          <p>See our <a href="/privacy-policy">Privacy Policy</a>. Questions: <a href="/contact">contact us</a>.</p>
+        </div>
+      </div>
+    </div>
+  );
+}

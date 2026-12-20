@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 420 144" width="420" height="144" role="img" aria-label="DailyTools Swiss Dial Logo">
+  <g transform="translate(72, 72)">
+    <!-- 12-segment precision dial ring (30deg step, 23deg arc) -->
+    <!-- Top-right 3 segments (12 to 3 o'clock) in sky cyan -->
+    <path d="M 3.1 -30.8 A 31 31 0 0 1 15.1 -27.1 L 23.4 -41.9 A 48 48 0 0 0 4.8 -47.8 Z" fill="#0EA5E9"/>
+    <path d="M 18.0 -25.2 A 31 31 0 0 1 26.8 -15.5 L 41.6 -24.0 A 48 48 0 0 0 27.9 -39.0 Z" fill="#0EA5E9"/>
+    <path d="M 28.4 -12.4 A 31 31 0 0 1 31.0 -0.5 L 48.0 -0.8 A 48 48 0 0 0 44.0 -19.2 Z" fill="#0EA5E9"/>
+
+    <!-- Remaining 9 segments in deep cobalt -->
+    <path d="M 30.8 3.1 A 31 31 0 0 1 27.1 15.1 L 41.9 23.4 A 48 48 0 0 0 47.8 4.8 Z" fill="#0037B0"/>
+    <path d="M 25.2 18.0 A 31 31 0 0 1 15.5 26.8 L 24.0 41.6 A 48 48 0 0 0 39.0 27.9 Z" fill="#0037B0"/>
+    <path d="M 12.4 28.4 A 31 31 0 0 1 0.5 31.0 L 0.8 48.0 A 48 48 0 0 0 19.2 44.0 Z" fill="#0037B0"/>
+    <path d="M -3.1 30.8 A 31 31 0 0 1 -15.1 27.1 L -23.4 41.9 A 48 48 0 0 0 -4.8 47.8 Z" fill="#0037B0"/>
+    <path d="M -18.0 25.2 A 31 31 0 0 1 -26.8 15.5 L -41.6 24.0 A 48 48 0 0 0 -27.9 39.0 Z" fill="#0037B0"/>
+    <path d="M -28.4 12.4 A 31 31 0 0 1 -31.0 0.5 L -48.0 0.8 A 48 48 0 0 0 -44.0 19.2 Z" fill="#0037B0"/>
+    <path d="M -30.8 -3.1 A 31 31 0 0 1 -27.1 -15.1 L -41.9 -23.4 A 48 48 0 0 0 -47.8 -4.8 Z" fill="#0037B0"/>
+    <path d="M -25.2 -18.0 A 31 31 0 0 1 -15.5 -26.8 L -24.0 -41.6 A 48 48 0 0 0 -39.0 -27.9 Z" fill="#0037B0"/>
+    <path d="M -12.4 -28.4 A 31 31 0 0 1 -0.5 -31.0 L -0.8 -48.0 A 48 48 0 0 0 -19.2 -44.0 Z" fill="#0037B0"/>
+
+    <!-- Precision spark pointer needle angled to 1:30 -->
+    <g transform="rotate(45)">
+      <path d="M 0 -54 L 11 4 L 0 22 L -11 4 Z" fill="#0EA5E9"/>
+      <path d="M 0 -12 L 5 3 L 0 12 L -5 3 Z" fill="#FFFFFF"/>
+    </g>
+  </g>
+
+  <!-- DailyTools Wordmark -->
+  <text x="142" y="88" font-family="'Space Grotesk', 'Inter', system-ui, -apple-system, sans-serif" font-size="48" font-weight="700" letter-spacing="-1.2" fill="#1A1B23">DailyTools</text>
+</svg>

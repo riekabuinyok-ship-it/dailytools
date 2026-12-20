@@ -1,0 +1,112 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Light palette (reference design) */
+:root {
+  color-scheme: light;
+  --primary: 0 55 176;                 /* #0037B0 */
+  --on-primary: 255 255 255;
+  --primary-container: 29 78 216;      /* #1D4ED8 */
+  --on-primary-container: 255 255 255;
+  --secondary: 0 101 145;              /* #006591 */
+  --on-secondary: 255 255 255;
+  --secondary-container: 229 242 255;  /* #E5F2FF */
+  --on-secondary-container: 0 52 77;   /* #00344D */
+  --tertiary: 127 37 0;                /* #7F2500 */
+  --on-tertiary: 255 255 255;
+  --tertiary-container: 255 237 232;   /* #FFEDE8 */
+  --on-tertiary-container: 92 25 0;    /* #5C1900 */
+  --error: 186 26 26;
+  --on-error: 255 255 255;
+  --background: 250 248 255;           /* #FAF8FF */
+  --on-background: 26 27 35;
+  --surface: 250 248 255;
+  --surface-container-lowest: 255 255 255;
+  --surface-container-low: 243 242 254;
+  --surface-container: 237 237 249;
+  --surface-container-high: 232 231 243;
+  --on-surface: 26 27 35;
+  --on-surface-variant: 67 70 85;
+  --outline: 116 118 134;
+  --outline-variant: 196 197 215;
+  --inverse-surface: 26 27 35;
+  --inverse-on-surface: 240 240 251;
+}
+
+/* Dark palette */
+.dark {
+  color-scheme: dark;
+  --primary: 183 196 255;               /* #B7C4FF */
+  --on-primary: 0 38 130;
+  --primary-container: 29 78 216;
+  --on-primary-container: 202 211 255;
+  --secondary: 137 206 255;
+  --on-secondary: 0 52 77;
+  --secondary-container: 0 76 110;
+  --on-secondary-container: 201 230 255;
+  --tertiary: 255 181 156;
+  --on-tertiary: 92 25 0;
+  --tertiary-container: 131 39 0;
+  --on-tertiary-container: 255 219 207;
+  --error: 255 180 171;
+  --on-error: 105 0 5;
+  --background: 17 19 27;               /* #11131B */
+  --on-background: 226 225 237;
+  --surface: 17 19 27;
+  --surface-container-lowest: 12 14 22;
+  --surface-container-low: 26 27 35;
+  --surface-container: 30 31 39;
+  --surface-container-high: 40 41 50;
+  --on-surface: 226 225 237;
+  --on-surface-variant: 196 197 215;
+  --outline: 142 144 160;
+  --outline-variant: 67 70 85;
+  --inverse-surface: 226 225 237;
+  --inverse-on-surface: 46 48 57;
+}
+
+html { scroll-behavior: smooth; }
+body { @apply bg-surface font-body text-on-surface antialiased; }
+::selection { background: rgb(var(--secondary-container)); color: rgb(var(--on-secondary-container)); }
+
+@layer base {
+  :focus-visible { @apply outline-none ring-2 ring-primary ring-offset-2 ring-offset-surface; }
+  input[type="date"] { color-scheme: inherit; }
+}
+
+/* Material Symbols Outlined (loaded from Google Fonts in the root layout) */
+.material-symbols-outlined {
+  display: inline-block;
+  width: 1em;
+  height: 1em;
+  line-height: 1 !important;
+  box-sizing: content-box;
+  overflow: hidden;
+  white-space: nowrap;
+  direction: ltr;
+  vertical-align: middle;
+  font-variation-settings: "FILL" 0, "wght" 400, "GRAD" 0, "opsz" 24;
+}
+.icon-filled { font-variation-settings: "FILL" 1, "wght" 400, "GRAD" 0, "opsz" 24; }
+[hidden] { display: none !important; }
+
+@layer components {
+  .panel { @apply rounded border border-outline-variant bg-surface-container-lowest; }
+}
+
+/* Long-form content pages */
+.prose h2 { font-family: var(--font-space-grotesk), sans-serif; font-size: 1.25rem; font-weight: 600; margin: 1.75rem 0 0.5rem; }
+.prose p, .prose li { margin: 0.5rem 0; color: rgb(var(--on-surface-variant)); line-height: 1.7; font-size: 0.95rem; }
+.prose ul { list-style: disc; padding-left: 1.4rem; }
+.prose a { color: rgb(var(--primary)); text-decoration: underline; text-underline-offset: 3px; }
+
+.animate-pop { animation: pop 0.22s cubic-bezier(0.2, 0, 0, 1) both; }
+@keyframes pop { from { opacity: 0.4; transform: translateY(4px); } to { opacity: 1; transform: none; } }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; transition-duration: 0.01ms !important; scroll-behavior: auto !important; }
+}
+
+.wheel-fullscreen:fullscreen { display: flex; flex-direction: column; align-items: center; justify-content: center; background: rgb(var(--surface)); padding: 2rem; max-width: none; }
+.wheel-fullscreen:fullscreen canvas { max-height: 78vh; width: auto; }

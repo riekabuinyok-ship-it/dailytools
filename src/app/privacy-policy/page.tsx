@@ -1,0 +1,37 @@
+import type { Metadata } from "next";
+import { PageHeader } from "@/components/page-header";
+export const metadata: Metadata = { title: "Privacy Policy", description: "How DailyTools handles information, cookies, analytics and advertising.", alternates: { canonical: "/privacy-policy" } };
+export default function PrivacyPage() {
+  return (
+    <div>
+      <PageHeader eyebrow="Legal" title="Privacy Policy" description={`Draft for legal review — last updated ${new Date().getFullYear()}. Plain-language summary of what we do and do not collect. Not a certification of legal compliance.`} />
+      <div className="mx-auto max-w-3xl px-4 py-12">
+        <div className="surface prose p-6 sm:p-10">
+          <h2>Tool inputs stay on your device</h2>
+          <p>DailyTools tools run in your browser. The text you count, dates you calculate, names you pick and lists you spin are processed locally and are <strong>not sent to or stored on our servers</strong>. A few preferences may be saved in your browser&apos;s local storage on your device (theme, wheel entries, baby-name favourites, and an anonymous random session identifier used only to count tool usage).</p>
+          <h2>Information we collect</h2>
+          <ul>
+            <li><strong>Contact form:</strong> name, email address, subject and message — used only to reply to you. Stored only if database persistence is configured; never sold.</li>
+            <li><strong>Anonymous usage counts:</strong> which tool page was viewed and an opaque hashed session ID, without tool inputs or unnecessary personal data. Used to understand which tools are popular.</li>
+            <li><strong>Server logs:</strong> standard technical logs (such as IP address and user agent) may be kept briefly by our hosting provider for security and operation.</li>
+            <li><strong>Admin accounts:</strong> administrator name, email, hashed password and activity logs, stored securely and never exposed publicly.</li>
+          </ul>
+          <h2>Analytics</h2>
+          <p>DailyTools runs its own privacy-conscious analytics in PostgreSQL and, when configured, Google Analytics 4. Both only run after you accept analytics in the cookie banner, and you can withdraw consent at any time from “Cookie preferences” in the footer.</p>
+          <ul>
+            <li><strong>What we record:</strong> page path, tool and category, event type (for example a tool view or successful use), an anonymous session id, device type, browser and operating system family, country code from the CDN edge header, and the referring domain or campaign parameters.</li>
+            <li><strong>What we never record:</strong> names, email addresses, dates of birth, words you type, wheel entries or any other tool input — and no raw IP addresses.</li>
+            <li><strong>Identifiers:</strong> a session id that expires after 30 minutes of inactivity, and an anonymous visitor id stored only when you consent. We do not fingerprint browsers or attempt to identify you.</li>
+            <li><strong>Retention:</strong> raw events are deleted after the configured retention period (180 days by default); daily aggregates are kept longer.</li>
+          </ul>
+          <h2>Advertising</h2>
+          <p>If Google AdSense is enabled, Google and its partners may use cookies (including the DoubleClick DART cookie) to serve ads based on your visits to this and other websites. You can opt out of personalized advertising via Google Ads Settings. Ads are only shown in designated placements, never inside interactive tool controls.</p>
+          <h2>Cookies</h2>
+          <p>See our <a href="/cookie-policy">Cookie Policy</a> for a breakdown. Essential cookies (such as the secure admin session) cannot be disabled without breaking those features.</p>
+          <h2>Your rights &amp; contact</h2>
+          <p>You may request access to, correction or deletion of personal data we hold about you (for example contact-form messages) by using the <a href="/contact">contact page</a>. We will respond within a reasonable time.</p>
+        </div>
+      </div>
+    </div>
+  );
+}

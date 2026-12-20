@@ -1,0 +1,210 @@
+generator client {
+  provider = "prisma-client-js"
+}
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+model AdminUser {
+  id           String         @id @default(cuid())
+  name         String
+  email        String         @unique
+  passwordHash String
+  role         String         @default("admin")
+  isActive     Boolean        @default(true)
+  createdAt    DateTime       @default(now())
+  updatedAt    DateTime       @updatedAt
+  lastLoginAt  DateTime?
+  activities   AdminActivity[]
+  @@index([email])
+}
+model Category {
+  id           String   @id @default(cuid())
+  name         String
+  slug         String   @unique
+  description  String   @default("")
+  icon         String   @default("")
+  displayOrder Int      @default(0)
+  isActive     Boolean  @default(true)
+  createdAt    DateTime @default(now())
+  updatedAt    DateTime @updatedAt
+  tools        Tool[]
+  events       AnalyticsEvent[]
+  @@index([slug])
+}
+model Tool {
+  id                String     @id @default(cuid())
+  categoryId        String
+  category          Category   @relation(fields: [categoryId], references: [id], onDelete: Restrict)
+  name              String
+  slug              String
+  shortDescription  String     @default("")
+  fullDescription   String     @default("")
+  icon              String     @default("")
+  seoTitle          String     @default("")
+  seoDescription    String     @default("")
+  instructions      String     @default("")
+  /// JSON: { primaryKeyword, secondaryKeywords[], relatedPhrases[], searchIntent }
+  seoKeywords       String     @default("")
+  explanation       String     @default("")
+  whoItsFor         String     @default("")
+  limitations       String     @default("")
+  noIndex           Boolean    @default(false)
+  canonicalOverride String     @default("")
+  sitemapInclude    Boolean    @default(true)
+  isUnavailable     Boolean    @default(false)
+  faqSchema         Boolean    @default(false)
+  isFeatured        Boolean    @default(false)
+  isPopular         Boolean    @default(false)
+  isActive          Boolean    @default(true)
+  displayOrder      Int        @default(0)
+  createdAt         DateTime   @default(now())
+  updatedAt         DateTime   @updatedAt
+  usages            ToolUsage[]
+  events            AnalyticsEvent[]
+  summaries         AnalyticsToolSummary[]
+  @@unique([categoryId, slug])
+  @@index([slug])
+  @@index([categoryId, isActive])
+}
+model ToolUsage {
+  id                String   @id @default(cuid())
+  toolId            String?
+  tool              Tool?    @relation(fields: [toolId], references: [id], onDelete: SetNull)
+  toolSlug          String
+  anonymousSessionId String
+  createdAt         DateTime @default(now())
+  @@index([toolSlug, createdAt])
+}
+/// Privacy-conscious first-party analytics events. No raw IP addresses, no tool inputs.
+model AnalyticsEvent {
+  id                  String    @id @default(cuid())
+  eventType           String
+  toolId              String?
+  tool                Tool?     @relation(fields: [toolId], references: [id], onDelete: SetNull)
+  categoryId          String?
+  category            Category? @relation(fields: [categoryId], references: [id], onDelete: SetNull)
+  toolSlug            String    @default("")
+  sessionId           String
+  anonymousVisitorId  String?
+  pagePath            String    @default("")
+  referrerDomain      String    @default("")
+  source              String    @default("")
+  medium              String    @default("")
+  campaign            String    @default("")
+  deviceType          String    @default("")
+  browserFamily       String    @default("")
+  osFamily            String    @default("")
+  countryCode         String    @default("")
+  /// Sanitised, truncated search term (search_performed only). Never raw personal data.
+  searchTerm          String?
+  resultsCount        Int?
+  createdAt           DateTime  @default(now())
+  @@index([createdAt])
+  @@index([eventType, createdAt])
+  @@index([toolId, createdAt])
+  @@index([sessionId])
+  @@index([countryCode])
+  @@index([source, medium])
+}
+model AnalyticsDailySummary {
+  id             String   @id @default(cuid())
+  date           DateTime @unique
+  totalPageViews Int      @default(0)
+  totalToolUses  Int      @default(0)
+  uniqueSessions Int      @default(0)
+  uniqueVisitors Int      @default(0)
+  totalSearches  Int      @default(0)
+  totalShares    Int      @default(0)
+  createdAt      DateTime @default(now())
+  @@index([date])
+}
+model AnalyticsToolSummary {
+  id          String   @id @default(cuid())
+  date        DateTime
+  toolId      String
+  tool        Tool     @relation(fields: [toolId], references: [id], onDelete: Cascade)
+  totalViews  Int      @default(0)
+  totalUses   Int      @default(0)
+  totalCopies Int      @default(0)
+  totalShares Int      @default(0)
+  @@unique([date, toolId])
+  @@index([date])
+}
+model AnalyticsTrafficSource {
+  id       String   @id @default(cuid())
+  date     DateTime
+  source   String
+  medium   String
+  campaign String   @default("")
+  sessions Int      @default(0)
+  @@unique([date, source, medium, campaign])
+  @@index([date])
+}
+/// Aggregated website search terms (no per-visitor records).
+model AnalyticsSearchQuery {
+  id          String   @id @default(cuid())
+  date        DateTime
+  term        String
+  searches    Int      @default(0)
+  zeroResults Int      @default(0)
+  clicks      Int      @default(0)
+  @@unique([date, term])
+  @@index([date])
+}
+/// Lifetime per-tool usage counters. One row per (tool, metric).
+/// Only genuine successful tool activities increment these — never page views.
+model ToolStatCounter {
+  id        String   @id @default(cuid())
+  toolSlug  String
+  /// "uses" for the primary activity, plus tool-specific keys (e.g. "results", "durationSeconds").
+  metric    String
+  total     Float    @default(0)
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+  @@unique([toolSlug, metric])
+  @@index([toolSlug])
+}
+/// Daily per-tool usage counters (UTC day). Monthly usage is the sum of the current month's rows.
+model ToolStatDaily {
+  id       String   @id @default(cuid())
+  toolSlug String
+  metric   String
+  date     DateTime @db.Date
+  total    Float    @default(0)
+  @@unique([toolSlug, metric, date])
+  @@index([date])
+  @@index([toolSlug, date])
+}
+model SiteSetting {
+  id        String   @id @default(cuid())
+  key       String   @unique
+  value     String
+  updatedAt DateTime @updatedAt
+}
+model FAQ {
+  id           String  @id @default(cuid())
+  question     String
+  answer       String
+  displayOrder Int     @default(0)
+  isActive     Boolean @default(true)
+}
+model AdminActivity {
+  id          String    @id @default(cuid())
+  adminUserId String?
+  adminUser   AdminUser? @relation(fields: [adminUserId], references: [id], onDelete: SetNull)
+  action      String
+  description String    @default("")
+  ipAddress   String?
+  createdAt   DateTime  @default(now())
+  @@index([createdAt])
+}
+model ContactMessage {
+  id        String   @id @default(cuid())
+  name      String
+  email     String
+  subject   String   @default("")
+  message   String
+  createdAt DateTime @default(now())
+  @@index([createdAt])
+}

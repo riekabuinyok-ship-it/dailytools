@@ -1,0 +1,6 @@
+{
+  "_comment": "Icons sourced from SVG Repo (https://www.svgrepo.com). Each entry maps a local icon name to an SVG Repo icon id + slug. Run `npm run icons:fetch` to download them (with licence metadata) and `npm run icons:build` to regenerate src/components/icons.tsx.",
+  "search": { "id": 547380, "slug": "search" },
+  "search-alt": { "id": 545213, "slug": "search-magnifying-glass" },
+  "shield": { "id": 545501, "slug": "security-shield" }
+}

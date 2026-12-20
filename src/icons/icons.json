@@ -1,0 +1,32 @@
+{
+  "search": {
+    "id": 547380,
+    "slug": "search",
+    "url": "https://www.svgrepo.com/show/547380/search.svg",
+    "page": "https://www.svgrepo.com/svg/547380/search",
+    "license": "SVG Repo",
+    "collection": "",
+    "mono": true,
+    "bytes": 487
+  },
+  "search-alt": {
+    "id": 545213,
+    "slug": "search-magnifying-glass",
+    "url": "https://www.svgrepo.com/show/545213/search-magnifying-glass.svg",
+    "page": "https://www.svgrepo.com/svg/545213/search-magnifying-glass",
+    "license": "unknown",
+    "collection": "",
+    "mono": true,
+    "bytes": 641
+  },
+  "shield": {
+    "id": 545501,
+    "slug": "security-shield",
+    "url": "https://www.svgrepo.com/show/545501/security-shield.svg",
+    "page": "https://www.svgrepo.com/svg/545501/security-shield",
+    "license": "SVG Repo",
+    "collection": "",
+    "mono": false,
+    "bytes": 1801
+  }
+}
