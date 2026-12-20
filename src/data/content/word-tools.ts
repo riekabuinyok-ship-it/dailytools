@@ -13,7 +13,7 @@ export const WORD_TOOLS_CONTENT: Record<string, ToolContent> = {
       "Press 'Find words' to see the matches, copy them with 'Copy all' or a single word's copy button, and use 'Clear' to start again.",
     ],
     example: {
-      input: "Your letters: AEPLP. Blank tiles 0, Minimum length 2, Maximum length 15, Sort by Longest first.",
+      input: "Your letters: A E L P P (spaces are ignored). Blank tiles 0, Minimum length 2, Maximum length 15, Sort by Longest first.",
       result:
         "30 results, longest first: appel, apple and pepla (five letters), then leap, pale, palp, pape, peal, pela, plap and plea (four letters), followed by three-letter matches such as ale, alp, ape, app, lap, pea and pep and two-letter matches such as ae, al, ea, el, la, pa and pe.",
     },
@@ -24,7 +24,7 @@ export const WORD_TOOLS_CONTENT: Record<string, ToolContent> = {
       },
       {
         q: "What do blank tiles change?",
-        a: "Each blank you enter substitutes for one letter you do not hold. With one blank, AEPLP can also produce appeal, which needs a second A; with no blanks it cannot. Blanks also allow longer results, because a blank can supply a missing final letter, although 'Maximum length' still caps the output.",
+        a: "Each blank you enter substitutes for one letter you do not hold, so a blank can supply a letter that is missing from your letters. With A E L P P and no blanks you get 30 words; adding one blank widens the list to 493 matches, because that blank can stand in for any letter. Blanks also allow longer results, although 'Maximum length' still caps the output.",
       },
       {
         q: "Why is a word I expected missing?",

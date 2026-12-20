@@ -53,7 +53,7 @@ export function ConsentBanner() {
     <div className="fixed inset-x-0 bottom-0 z-50 border-t border-outline-variant bg-surface-container-lowest p-gutter-md shadow-lg" role="dialog" aria-label="Privacy choices">
       <div className="mx-auto flex max-w-7xl flex-col gap-gutter-md lg:flex-row lg:items-center lg:justify-between">
         <p className="font-body text-body-sm text-on-surface-variant">
-          What you type into a tool is processed in your browser and is never sent to us. We always record anonymous usage counts (for example how many times a tool was used) with no personal data, and detailed analytics plus advertising cookies run only with your consent.{" "}
+          Your tool inputs stay on your device. We collect anonymous usage statistics to improve DailyTools, and count page views with an anonymous session identifier. Analytics and advertising cookies load only with your consent.{" "}
           <a href="/privacy-policy" className="text-primary underline">Privacy Policy</a>
         </p>
         <div className="flex shrink-0 flex-wrap gap-gutter-sm">

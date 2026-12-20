@@ -71,7 +71,7 @@ export default async function ToolPage({ params }: { params: { category: string;
                 <h1 className="font-headline text-headline-lg-mobile text-on-surface lg:text-headline-lg">{tool.name}</h1>
                 <p className="max-w-prose font-body text-body-md text-on-surface-variant">{tool.fullDescription}</p>
                 <p className="max-w-prose font-body text-body-sm text-on-surface-variant">
-                  What you enter is processed in your browser and is never sent to us. Anonymous usage counts for this tool are recorded so the statistics above stay accurate.
+                  Your tool inputs stay on your device. We collect anonymous usage statistics to improve DailyTools.
                 </p>
               </div>
             </div>
@@ -100,6 +100,29 @@ export default async function ToolPage({ params }: { params: { category: string;
           </ToolAnalyticsProvider>
         )}
         <AdSlot placement="Between content" slot={content.adsense.sidebar || process.env.NEXT_PUBLIC_ADSENSE_SLOT_SIDEBAR || content.adsense.homepage} />
+
+        {/* How this page handles data — accurate to what the backend actually records */}
+        <section aria-labelledby="data-handling" className="mt-gutter-xl rounded border border-outline-variant bg-surface-container-lowest p-gutter-lg">
+          <h2 id="data-handling" className="font-headline text-title-lg text-on-surface">How this page handles your data</h2>
+          <dl className="mt-gutter-md grid grid-cols-1 gap-gutter-md sm:grid-cols-2">
+            <div>
+              <dt className="font-mono text-label-sm uppercase text-primary">Your inputs</dt>
+              <dd className="mt-gutter-xs font-body text-body-sm text-on-surface-variant">Words, names, dates and lists you enter are processed in your browser and are never sent to our servers.</dd>
+            </div>
+            <div>
+              <dt className="font-mono text-label-sm uppercase text-primary">Usage counts</dt>
+              <dd className="mt-gutter-xs font-body text-body-sm text-on-surface-variant">A completed use adds one to anonymous totals such as the counters above. These contain no personal data and no identifiers.</dd>
+            </div>
+            <div>
+              <dt className="font-mono text-label-sm uppercase text-primary">Page views</dt>
+              <dd className="mt-gutter-xs font-body text-body-sm text-on-surface-variant">This page view is counted with a randomly generated, anonymous session identifier stored in your browser. It is not linked to anything you type.</dd>
+            </div>
+            <div>
+              <dt className="font-mono text-label-sm uppercase text-primary">Cookies</dt>
+              <dd className="mt-gutter-xs font-body text-body-sm text-on-surface-variant">Analytics and advertising cookies load only if you accept them. You can withdraw consent from “Cookie preferences” in the footer.</dd>
+            </div>
+          </dl>
+        </section>
       </section>
 
       {/* Original explanatory content */}

@@ -10,10 +10,11 @@ export default function PrivacyPage() {
         <div className="surface prose p-6 sm:p-10">
           <h2>Tool inputs stay on your device</h2>
           <p>DailyTools tools run in your browser. The text you count, dates you calculate, names you pick and lists you spin are processed locally and are <strong>not sent to or stored on our servers</strong>. A few preferences may be saved in your browser&apos;s local storage on your device (theme, wheel entries, baby-name favourites, and an anonymous random session identifier used only to count tool usage).</p>
-          <h2>Three different kinds of data — and what each one contains</h2>
+          <h2>Four different kinds of data — and what each one contains</h2>
           <ul>
-            <li><strong>Private inputs (never collected):</strong> words, names, dates of birth, wheel entries, numbers and any other value you type into a tool. These are processed in your browser only and are never transmitted to us or to any analytics or advertising service.</li>
-            <li><strong>Anonymous usage counts (always recorded):</strong> when you successfully use a tool we increment aggregate counters such as “total searches”, “spins today” or “conversions this month”. These counters contain no personal data, no identifiers and no tool inputs — only totals — and they power the public “Worldwide Usage” figures on each tool page. They are kept indefinitely because they cannot identify anyone.</li>
+            <li><strong>Private tool inputs (never collected):</strong> words, names, dates of birth, wheel entries, numbers and any other value you type into a tool. These are processed in your browser only and are never transmitted to us or to any analytics or advertising service.</li>
+            <li><strong>Anonymous aggregate usage counts (always recorded):</strong> when you successfully use a tool we increment totals such as “total searches”, “spins today” or “conversions this month”. These counters contain no personal data and no identifiers — only numbers — and they power the public “Worldwide Usage” figures on each tool page. They are kept indefinitely because they cannot identify anyone.</li>
+            <li><strong>Page-view counts and an anonymous identifier (always recorded):</strong> each tool page view is counted alongside a randomly generated session identifier stored in your browser. It is not linked to anything you type, is not shared with third parties, and exists so we can tell which tools are visited.</li>
             <li><strong>Optional analytics and advertising cookies (consent only):</strong> detailed event analytics and advertising cookies are loaded only if you accept them in the cookie banner, and you can withdraw consent at any time from “Cookie preferences” in the footer.</li>
           </ul>
           <h2>Information we collect</h2>

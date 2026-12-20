@@ -14,22 +14,30 @@ export function toInputValue(d: Date): string {
 export function isLeapYear(y: number): boolean { return (y % 4 === 0 && y % 100 !== 0) || y % 400 === 0; }
 function daysInMonth(y: number, m0: number): number { return new Date(y, m0 + 1, 0).getDate(); }
 
-/** Exact calendar age: borrowing days from the previous month, months from years. */
+/**
+ * Adds whole months to a date. When the day does not exist in the resulting month
+ * (for example 31 February), the result is the first day of the following month — the same
+ * policy this site uses for 29 February birthdays. This keeps every component positive.
+ */
+export function addMonths(dob: Date, n: number): Date {
+  const total = dob.getFullYear() * 12 + dob.getMonth() + n;
+  const y = Math.floor(total / 12);
+  const m = ((total % 12) + 12) % 12;
+  if (dob.getDate() > daysInMonth(y, m)) return new Date(y, m + 1, 1);
+  return new Date(y, m, dob.getDate());
+}
+
+/** Exact calendar age: whole years, then whole months, then the days left over. */
 export interface AgeBreakdown { years: number; months: number; days: number; totalMonths: number; totalWeeks: number; totalDays: number; totalHours: number; }
 export function ageBetween(dob: Date, target: Date): AgeBreakdown {
   if (target.getTime() < dob.getTime()) throw new Error("Target date must not be before date of birth.");
-  let years = target.getFullYear() - dob.getFullYear();
-  let months = target.getMonth() - dob.getMonth();
-  let days = target.getDate() - dob.getDate();
-  if (days < 0) {
-    months -= 1;
-    const prevMonth = target.getMonth() === 0 ? 11 : target.getMonth() - 1;
-    const prevYear = target.getMonth() === 0 ? target.getFullYear() - 1 : target.getFullYear();
-    days += daysInMonth(prevYear, prevMonth);
-  }
-  if (months < 0) { years -= 1; months += 12; }
+  // The largest whole number of months that still fits on or before the target date.
+  let totalMonths = (target.getFullYear() - dob.getFullYear()) * 12 + (target.getMonth() - dob.getMonth());
+  if (addMonths(dob, totalMonths).getTime() > target.getTime()) totalMonths -= 1;
+  const anchor = addMonths(dob, totalMonths);
+  const days = Math.floor((Date.UTC(target.getFullYear(), target.getMonth(), target.getDate()) - Date.UTC(anchor.getFullYear(), anchor.getMonth(), anchor.getDate())) / 86400000);
   const totalDays = Math.floor((Date.UTC(target.getFullYear(), target.getMonth(), target.getDate()) - Date.UTC(dob.getFullYear(), dob.getMonth(), dob.getDate())) / 86400000);
-  return { years, months, days, totalMonths: years * 12 + months, totalWeeks: Math.floor(totalDays / 7), totalDays, totalHours: totalDays * 24 };
+  return { years: Math.floor(totalMonths / 12), months: totalMonths % 12, days, totalMonths, totalWeeks: Math.floor(totalDays / 7), totalDays, totalHours: totalDays * 24 };
 }
 
 /**
@@ -48,11 +56,16 @@ export function nextBirthday(dob: Date, from: Date = new Date()): NextBirthday {
   const days = Math.floor((Date.UTC(cand.getFullYear(), cand.getMonth(), cand.getDate()) - Date.UTC(today.getFullYear(), today.getMonth(), today.getDate())) / 86400000);
   return { date: cand, daysRemaining: days, turningAge: cand.getFullYear() - dob.getFullYear(), weekday: cand.toLocaleDateString("en-US", { weekday: "long" }), isToday: days === 0 };
 }
+/**
+ * Date policy, applied consistently by every age tool:
+ *  1. The date of birth cannot be in the future.
+ *  2. The age-on date may be in the past, today or in the future.
+ *  3. The age-on date cannot be earlier than the date of birth.
+ */
 export function validateBirthDate(dob: Date, target: Date): string | null {
-  if (target.getTime() < dob.getTime()) return "Target date cannot be before the date of birth.";
   const now = new Date(); now.setHours(23, 59, 59, 999);
-  // Age calculator forbids future DOB relative to today even if target is future? Spec: prevent future birth dates.
   if (dob.getTime() > now.getTime()) return "Date of birth cannot be in the future.";
+  if (target.getTime() < dob.getTime()) return "Age on date cannot be earlier than the date of birth.";
   return null;
 }
 export function formatLongDate(d: Date): string {

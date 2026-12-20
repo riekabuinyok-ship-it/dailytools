@@ -28,7 +28,7 @@ const FEATURES = [
   { icon: "bolt", title: "Fast calculations", body: "Tools run instantly inside your browser with zero waiting on remote servers." },
   { icon: "devices", title: "Mobile-friendly", body: "Fully responsive on phones, tablets, laptops, and desktop workstations." },
   { icon: "ads_click", title: "Easy to use", body: "Clean interfaces with clear labels, live examples, and one-click copy buttons." },
-  { icon: "shield_lock", title: "Privacy-conscious", body: "What you type stays in your browser — names, dates and text are never sent to us. We do record anonymous usage counts, and optional analytics and advertising cookies load only with your consent." },
+  { icon: "shield_lock", title: "Privacy-conscious", body: "Your tool inputs stay on your device. We collect anonymous usage statistics to improve DailyTools." },
 ] as const;
 
 export default async function HomePage() {
@@ -57,7 +57,7 @@ export default async function HomePage() {
 
             <div className="flex flex-col gap-gutter-md">
               <h1 className="font-headline text-display-lg-mobile text-on-surface lg:text-display-lg">{content.headline}</h1>
-              <p className="max-w-prose font-body text-body-lg text-on-surface-variant">Fast browser utilities to calculate your exact age, unscramble words, generate creative names, spin fair picker wheels, and convert units. Your inputs are processed on your device; we record anonymous usage counts so each tool page can show real activity.</p>
+              <p className="max-w-prose font-body text-body-lg text-on-surface-variant">Fast browser utilities to calculate your exact age, unscramble words, generate creative names, spin fair picker wheels, and convert units. Your tool inputs stay on your device. We collect anonymous usage statistics to improve DailyTools.</p>
             </div>
 
             <HeroSearch tools={content.tools} />

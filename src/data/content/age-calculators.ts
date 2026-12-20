@@ -6,8 +6,8 @@ export const AGE_TOOLS_CONTENT: Record<string, ToolContent> = {
     intro:
       "This age calculator gives your exact age on a date you choose, counted in whole years, months and days rather than approximated with a decimal. It also reports the totals since birth (months, weeks, days and hours), the weekday you were born on and how far away your next birthday is. Leave the age-on-date box as it is to see your age today, or set any other date to check how old you were, or will be, on that day.",
     instructions: [
-      "Enter your date of birth in the Date of birth field, which is marked as required.",
-      "Leave Age on date on today's date, or change it to any date you want to measure against. It may be in the past or the future, but never earlier than your date of birth.",
+      "Enter your date of birth in the Date of birth field, which is marked as required. A date of birth in the future is rejected.",
+      "Leave Age on date on today's date, or change it to any date you want to measure against. It may be in the past, today or in the future, but never earlier than your date of birth.",
       "Press Calculate age.",
       "Read the banner for the years, months and days, then the tiles for total months, total weeks, total days, total hours, the weekday you were born on, your next birthday and the days remaining until it.",
       "Press Copy summary to put a one-line result on your clipboard, for example Age: 36y 6m 5d (13,337 days lived).",
@@ -48,7 +48,7 @@ export const AGE_TOOLS_CONTENT: Record<string, ToolContent> = {
       },
     ],
     accuracy:
-      "Dates are treated as calendar dates only: there is no time of day, no time zone and no daylight saving adjustment, and total hours is simply total days multiplied by 24. The date of birth must be a real date that is not in the future, and Age on date must not be earlier than it; anything else is rejected with an error message. The years, months and days breakdown borrows days from the month before the target date, so a few month-end combinations can show a remainder that looks wrong (a 31 January birthday measured on 1 March shows a negative day figure), while the total day count stays exact.",
+      "Dates are treated as calendar dates only: there is no time of day, no time zone and no daylight saving adjustment, and total hours is simply total days multiplied by 24. The date of birth must be a real date that is not in the future; the age-on date may be in the past, today or in the future, but never earlier than the date of birth. Anything else is rejected with an error message. The breakdown counts whole months first, and a month that would land on a day that does not exist — 31 February, for example — is taken as the first day of the following month, so years, months and days are never negative and the total day count stays exact.",
   },
 
   "age-difference-calculator": {
@@ -95,11 +95,11 @@ export const AGE_TOOLS_CONTENT: Record<string, ToolContent> = {
       },
       {
         q: "Why can the days figure look odd for dates at the end of a month?",
-        a: "When the day number of the later date is smaller, the breakdown borrows days from the month before it. That gives the expected answer for almost every pair, but a few month-end combinations produce a remainder that looks wrong: 31 January 1990 against 1 March 2026 reports 36 years, 1 month and -2 days. The total days apart, 13,178, is still the exact count.",
+        a: "The breakdown counts whole months first, and a month that would land on a day that does not exist — 31 February, for example — is taken as the first day of the following month. That is why 31 January 1990 against 1 March 2026 reports 36 years, 1 month and 0 days rather than a negative remainder. The total days apart, 13,178, is the exact count either way.",
       },
     ],
     accuracy:
-      "This tool compares calendar dates only: there is no time of day, no time zone and no daylight saving adjustment, and both fields must contain real dates. It does not check whether the dates are in the past, so future dates are accepted and measured like any other pair. Total days apart is an exact day count, while the years, months and days breakdown borrows days from the month before the later date and can show an unusual remainder for a few month-end pairs.",
+      "This tool compares calendar dates only: there is no time of day, no time zone and no daylight saving adjustment, and both fields must contain real dates. It does not check whether the dates are in the past, so future dates are accepted and measured like any other pair. Total days apart is an exact day count, and the years, months and days breakdown never shows a negative component: a month that would fall on a non-existent day is taken as the first day of the next month.",
   },
 
   "days-until-birthday": {
