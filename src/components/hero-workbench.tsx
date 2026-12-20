@@ -21,7 +21,7 @@ function Tile({ label, value, accent = false }: { label: string; value: string; 
 /** Live tool preview shown in the hero — real calculations, no server round-trips. */
 export function HeroWorkbench({ toolCount }: { toolCount: number }) {
   const [tab, setTab] = useState<Tab>("word");
-  const [text, setText] = useState("DailyTools runs 36 fast, private utilities directly inside your browser with zero sign-up required.");
+  const [text, setText] = useState("DailyTools runs 36 fast, free utilities directly inside your browser with zero sign-up required.");
   const [dob, setDob] = useState("1996-05-14");
   const [km, setKm] = useState("10");
 

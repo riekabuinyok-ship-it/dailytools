@@ -5,6 +5,7 @@ import { getSiteContent } from "@/lib/content";
 import { CATEGORIES } from "@/data/tools";
 import { Icon } from "@/components/icon";
 import { ToolCard } from "@/components/extras";
+import { pageMetadata } from "@/lib/metadata";
 
 export const revalidate = 3600;
 export function generateStaticParams() { return CATEGORIES.map(c => ({ category: c.slug })); }
@@ -12,8 +13,7 @@ export async function generateMetadata({ params }: { params: { category: string 
   const content = await getSiteContent();
   const cat = content.categories.find(c => c.slug === params.category);
   if (!cat) return { title: "Category not found", robots: { index: false, follow: false } };
-  return { title: `${cat.name} — Free Online Tools`, description: cat.description, alternates: { canonical: `/${cat.slug}` },
-    openGraph: { title: `${cat.name} | DailyTools`, description: cat.description, url: `/${cat.slug}` } };
+  return pageMetadata({ title: `${cat.name} — Free Online Tools`, description: cat.description, path: `/${cat.slug}` });
 }
 export default async function CategoryPage({ params }: { params: { category: string } }) {
   const content = await getSiteContent();

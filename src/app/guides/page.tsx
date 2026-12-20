@@ -3,13 +3,14 @@ import Link from "next/link";
 import { GUIDES } from "@/content/guides";
 import { PageHeader } from "@/components/page-header";
 import { Icon } from "@/components/icon";
+import { pageMetadata } from "@/lib/metadata";
 
 export const revalidate = 3600;
-export const metadata: Metadata = {
+export const metadata: Metadata = pageMetadata({
   title: "Guides — How Everyday Tools Work",
-  description: "Short, practical guides explaining how age calculations, word unscramblers and fair random draws work.",
-  alternates: { canonical: "/guides" },
-};
+  description: "Short, practical guides explaining how age calculations, word unscramblers and fair random draws work, and how to get accurate results from them.",
+  path: "/guides",
+});
 
 export default function GuidesIndexPage() {
   return (

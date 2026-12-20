@@ -2,8 +2,13 @@ import type { Metadata } from "next";
 import { getSiteContent } from "@/lib/content";
 import { ToolExplorer } from "@/components/home-explorer";
 import { PageHeader } from "@/components/page-header";
+import { pageMetadata } from "@/lib/metadata";
 export const revalidate = 3600;
-export const metadata: Metadata = { title: "All Tools", description: "Browse all free DailyTools — word tools, age calculators, name generators, random wheels and unit converters.", alternates: { canonical: "/tools" } };
+export const metadata: Metadata = pageMetadata({
+  title: "All Tools — 36 Free Online Utilities",
+  description: "Browse all 36 free DailyTools: word tools, age calculators, name generators, random wheels and unit converters. No sign-up, and your inputs stay in your browser.",
+  path: "/tools",
+});
 export default async function ToolsPage({ searchParams }: { searchParams: { q?: string } }) {
   const content = await getSiteContent();
   return (

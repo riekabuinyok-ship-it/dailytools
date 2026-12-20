@@ -1,4 +1,5 @@
 import { seoFor, type ToolSeo } from "./seo";
+import { getToolContent, type ToolExample } from "./tool-content";
 
 export interface CategoryDef { slug: string; name: string; short: string; description: string; icon?: string; active?: boolean; }
 export const CATEGORIES: CategoryDef[] = [
@@ -14,7 +15,9 @@ export interface ToolDef {
   slug: string; category: string; name: string; shortDescription: string; fullDescription: string;
   keywords: string[]; popular?: boolean; featured?: boolean; order: number;
   active?: boolean; seoTitle?: string; seoDescription?: string;
-  instructions: string[]; example: string; faqs: { q: string; a: string }[];
+  instructions: string[]; example: ToolExample; faqs: { q: string; a: string }[];
+  /** Tool-specific accuracy information and honest limitations (admin-editable). */
+  accuracy: string;
   /** Keyword targeting + original explanatory content (admin-editable). */
   seo: ToolSeo;
   /** Indexing controls (admin-editable). */
@@ -24,7 +27,7 @@ function faqs(name: string, extra?: string): { q: string; a: string }[] {
   return [
     { q: `Is the ${name} free to use?`, a: `Yes. The ${name} is completely free, requires no registration, and runs in your browser.` },
     { q: `Does the ${name} work on mobile?`, a: "Yes — DailyTools tools are responsive and work on phones, tablets and desktop computers." },
-    { q: `Is my data private when using the ${name}?`, a: "Your inputs are processed locally in your browser. We do not store the text, dates or names you enter into tools." },
+    { q: `Is my data private when using the ${name}?`, a: "What you type is processed in your browser and is never sent to our servers. DailyTools does record anonymous aggregate usage counts for this tool, and optional analytics and advertising cookies may load after you consent." },
     ...(extra ? [{ q: `How does the ${name} work?`, a: extra }] : []),
   ];
 }
@@ -72,26 +75,57 @@ const RAW: Raw[] = [
   ["data-storage-converter","unit-converters","Data Storage Converter","Convert bits, bytes and SI (KB) vs IEC (KiB) storage units.","data converter, mb to gb, kibibytes, bytes to bits, storage converter","1 GiB = 1024 MiB, while 1 GB = 1000 MB — both shown, never confused.",false],
   ["pressure-converter","unit-converters","Pressure Converter","Convert Pa, kPa, bar, atm, PSI and mmHg.","pressure converter, psi to bar, atm to pa, mmhg to kpa, atmosphere converter","1 atm = 101325 Pa exactly = 760 mmHg.",false],
 ];
+/**
+ * Builds a unique meta description from the tool's own introductory copy.
+ * Sentences are joined until the description is long enough to be useful in search results,
+ * then trimmed at a word boundary so it never exceeds the ~160 character display limit.
+ */
+export function metaDescriptionFrom(intro: string, fallback: string): string {
+  const sentences = intro.split(/(?<=[.!?])\s+/).filter(Boolean);
+  const trim = (s: string) => {
+    const cut = s.slice(0, 155);
+    const lastSpace = cut.lastIndexOf(" ");
+    return (lastSpace > 60 ? cut.slice(0, lastSpace) : cut).replace(/[,;:]$/, "") + "…";
+  };
+  let text = "";
+  let i = 0;
+  for (; i < sentences.length; i++) {
+    const next = text ? `${text} ${sentences[i]}` : sentences[i];
+    if (next.length > 158) break;
+    text = next;
+    if (text.length >= 110) break;
+  }
+  // The opening sentence alone can be too long for a meta description — trim it rather than
+  // falling back to the much shorter card description.
+  if (!text) return trim(sentences[0] ?? fallback);
+  // Still too short to be useful on its own: extend with the next sentence, trimmed to fit.
+  if (text.length < 60 && i < sentences.length) return trim(`${text} ${sentences[i]}`);
+  return text;
+}
+
 export const TOOLS: ToolDef[] = RAW.map((r, i) => {
-  const [slug, category, name, short, keywords, example, popular] = r;
+  const [slug, category, name, short, keywords, legacyExample, popular] = r;
   const cat = categoryBySlug(category)!;
   const kw = keywords.split(",").map(s => s.trim());
+  const content = getToolContent(slug);
+  const intro = content?.intro ?? `${short} Free to use in your browser, with no sign-up.`;
   return {
     slug, category, name, order: i + 1,
     shortDescription: short,
-    fullDescription: `${short} ${name} on DailyTools is free, works instantly in your browser with no sign-up, and is designed for phones and desktops alike.`,
+    // Unique introductory copy; falls back to a neutral line only if content is missing.
+    fullDescription: intro,
     keywords: kw,
     popular: !!popular, featured: !!popular,
     seo: seoFor(slug, name, short, kw),
     sitemapInclude: true,
-    instructions: [
-      `Open the ${name} above and enter your input.`,
-      "Adjust the options (length, units, counts or names) as needed.",
-      "Read the results — most tools update instantly as you type or change options.",
-      "Use the copy buttons to take results anywhere. Your inputs never leave your device.",
-    ],
-    example,
-    faqs: faqs(name, `Results are computed locally with validated logic and, for word tools, searches the bundled dictionary rather than inventing words.`),
+    seoTitle: `${name} — Free Online Tool`,
+    seoDescription: metaDescriptionFrom(intro, short),
+    instructions: content?.instructions ?? [`Open the ${name} above and enter your input.`, "Adjust the options as needed.", "Read the result and copy it if useful."],
+    example: content?.example ?? { input: short, result: legacyExample },
+    faqs: content?.faqs ?? faqs(name),
+    accuracy: content?.accuracy ?? "",
+    // Every tool now ships genuine, unique FAQs, so FAQPage structured data is accurate by default.
+    faqSchema: true,
   };
 });
 export const toolBySlug = (category: string, slug: string) => TOOLS.find(t => t.category === category && t.slug === slug);
@@ -100,12 +134,12 @@ export const POPULAR = TOOLS.filter(t => t.popular);
 export const SITE = {
   name: "DailyTools",
   tagline: "Everyday tools. One simple destination.",
-  description: "Free online tools to calculate your age, unscramble words, generate creative names, spin random wheels and convert units. Fast, private and no sign-up.",
+  description: "Free online tools to calculate your age, unscramble words, generate creative names, spin random wheels and convert units. Fast, free and no sign-up — your inputs stay in your browser.",
 };
 export const HOME_FAQS = [
   { q: "Is DailyTools really free?", a: "Yes. Every tool is free to use with no registration. DailyTools is supported by advertising, and premium features may be added later without removing the free tools." },
   { q: "Do I need to create an account?", a: "No. All ordinary tools work immediately in your browser — no account, email or payment needed." },
-  { q: "Is my information private?", a: "Tools process your input locally in your browser. We do not store the text, dates or names you enter. See our Privacy Policy for details on analytics and advertising cookies." },
+  { q: "Is my information private?", a: "The text, dates and names you enter are processed in your browser and are never sent to our servers. We do record anonymous usage counts (for example how many times a tool was used) and, only with your consent, analytics and advertising cookies. See our Privacy Policy for the full breakdown." },
   { q: "Which devices are supported?", a: "DailyTools works on desktop computers, laptops, tablets, Android phones and iPhones. Layouts adapt automatically to your screen." },
   { q: "How accurate are the tools?", a: "Converters use exact standard conversion factors, age tools use real calendar arithmetic (leap years included), and word tools search a real dictionary. Time-converter months/years use clearly stated averages." },
 ];

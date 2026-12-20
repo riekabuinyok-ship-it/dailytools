@@ -1,4 +1,5 @@
 import Link from "next/link";
+import type { Metadata } from "next";
 import { getSiteContent } from "@/lib/content";
 import { CATEGORY_ICON } from "@/components/icon";
 import { Icon } from "@/components/icon";
@@ -7,9 +8,19 @@ import { HeroSearch } from "@/components/hero-search";
 import { HeroWorkbench } from "@/components/hero-workbench";
 import { SurpriseMe } from "@/components/surprise";
 import { ToolExplorer } from "@/components/home-explorer";
+import { pageMetadata } from "@/lib/metadata";
 
 export const revalidate = 3600;
 const SITE_URL = process.env.NEXT_PUBLIC_SITE_URL ?? "https://dailytools.example";
+
+export async function generateMetadata(): Promise<Metadata> {
+  const c = await getSiteContent();
+  return {
+    ...pageMetadata({ title: c.siteTitle, description: c.siteDescription, path: "/" }),
+    // The homepage title already carries the brand, so skip the layout's " | DailyTools" suffix.
+    title: { absolute: c.siteTitle },
+  };
+}
 
 const FEATURES = [
   { icon: "sell", title: "Free to use", body: "Every tool is free, forever — no paywalls or locked features on the essentials." },
@@ -17,7 +28,7 @@ const FEATURES = [
   { icon: "bolt", title: "Fast calculations", body: "Tools run instantly inside your browser with zero waiting on remote servers." },
   { icon: "devices", title: "Mobile-friendly", body: "Fully responsive on phones, tablets, laptops, and desktop workstations." },
   { icon: "ads_click", title: "Easy to use", body: "Clean interfaces with clear labels, live examples, and one-click copy buttons." },
-  { icon: "shield_lock", title: "Privacy-conscious", body: "Your tool inputs stay on your device and are never stored or tracked." },
+  { icon: "shield_lock", title: "Privacy-conscious", body: "What you type stays in your browser — names, dates and text are never sent to us. We do record anonymous usage counts, and optional analytics and advertising cookies load only with your consent." },
 ] as const;
 
 export default async function HomePage() {
@@ -46,7 +57,7 @@ export default async function HomePage() {
 
             <div className="flex flex-col gap-gutter-md">
               <h1 className="font-headline text-display-lg-mobile text-on-surface lg:text-display-lg">{content.headline}</h1>
-              <p className="max-w-prose font-body text-body-lg text-on-surface-variant">Fast, privacy-first browser utilities to calculate your exact age, unscramble words, generate creative names, spin fair picker wheels, and convert units.</p>
+              <p className="max-w-prose font-body text-body-lg text-on-surface-variant">Fast browser utilities to calculate your exact age, unscramble words, generate creative names, spin fair picker wheels, and convert units. Your inputs are processed on your device; we record anonymous usage counts so each tool page can show real activity.</p>
             </div>
 
             <HeroSearch tools={content.tools} />

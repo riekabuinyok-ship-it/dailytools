@@ -49,6 +49,12 @@ model Tool {
   explanation       String     @default("")
   whoItsFor         String     @default("")
   limitations       String     @default("")
+  /// JSON: [{ "q": string, "a": string }] — admin-editable tool FAQs
+  faqs              String     @default("")
+  /// JSON: { "input": string, "result": string } — admin-editable worked example
+  example           String     @default("")
+  /// Tool-specific accuracy information (admin-editable)
+  accuracy          String     @default("")
   noIndex           Boolean    @default(false)
   canonicalOverride String     @default("")
   sitemapInclude    Boolean    @default(true)

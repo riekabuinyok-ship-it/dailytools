@@ -11,8 +11,8 @@ async function main() {
     const cat = await prisma.category.findUniqueOrThrow({ where: { slug: t.category } });
     await prisma.tool.upsert({
       where: { categoryId_slug: { categoryId: cat.id, slug: t.slug } },
-      update: { name: t.name, shortDescription: t.shortDescription, fullDescription: t.fullDescription, seoTitle: `${t.name} — Free Online Tool`, seoDescription: t.shortDescription, instructions: t.instructions.join("\n"), isPopular: !!t.popular, isFeatured: !!t.featured, isActive: true, displayOrder: t.order },
-      create: { categoryId: cat.id, name: t.name, slug: t.slug, shortDescription: t.shortDescription, fullDescription: t.fullDescription, seoTitle: `${t.name} — Free Online Tool`, seoDescription: t.shortDescription, instructions: t.instructions.join("\n"), isPopular: !!t.popular, isFeatured: !!t.featured, isActive: true, displayOrder: t.order },
+      update: { name: t.name, shortDescription: t.shortDescription, fullDescription: t.fullDescription, seoTitle: t.seoTitle ?? `${t.name} — Free Online Tool`, seoDescription: t.seoDescription ?? t.shortDescription, instructions: t.instructions.join("\n"), isPopular: !!t.popular, isFeatured: !!t.featured, isActive: true, displayOrder: t.order, faqSchema: true },
+      create: { categoryId: cat.id, name: t.name, slug: t.slug, shortDescription: t.shortDescription, fullDescription: t.fullDescription, seoTitle: t.seoTitle ?? `${t.name} — Free Online Tool`, seoDescription: t.seoDescription ?? t.shortDescription, instructions: t.instructions.join("\n"), isPopular: !!t.popular, isFeatured: !!t.featured, isActive: true, displayOrder: t.order, faqSchema: true },
     });
   }
   for (const [i, f] of HOME_FAQS.entries()) {
@@ -21,7 +21,7 @@ async function main() {
   }
   const settings: Record<string, string> = {
     "site.name": "DailyTools", "site.tagline": "Everyday tools. One simple destination.",
-    "site.title": "DailyTools — Free Online Tools", "site.description": "Free online tools to calculate your age, unscramble words, generate creative names, spin random wheels and convert units.",
+    "site.title": "DailyTools — Free Online Tools", "site.description": "Free online tools to calculate your age, unscramble words, generate creative names, spin random wheels and convert units. Fast, free and no sign-up — your inputs stay in your browser.",
     "site.contactEmail": process.env.ADMIN_EMAIL ?? "", "site.maintenance": "false",
     "homepage.headline": "Everything You Need, All in One Place.",
     "adsense.publisher": process.env.NEXT_PUBLIC_ADSENSE_PUBLISHER_ID ?? "",

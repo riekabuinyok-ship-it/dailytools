@@ -19,7 +19,9 @@ export async function POST(req: Request) {
     }
     const seoFields = {
       seoKeywords: d.seoKeywords ? JSON.stringify(d.seoKeywords) : "",
-      explanation: d.explanation, whoItsFor: d.whoItsFor, limitations: d.limitations,
+      explanation: d.explanation, whoItsFor: d.whoItsFor, limitations: d.limitations, accuracy: d.accuracy,
+      faqs: d.faqs ? JSON.stringify(d.faqs) : "",
+      example: d.example ? JSON.stringify(d.example) : "",
       noIndex: d.noIndex, canonicalOverride: d.canonicalOverride, sitemapInclude: d.sitemapInclude,
       isUnavailable: d.isUnavailable, faqSchema: d.faqSchema,
     };

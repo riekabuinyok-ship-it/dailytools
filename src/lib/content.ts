@@ -16,7 +16,7 @@ function defaults(): SiteContent {
   return {
     headline: "Everything You Need, All in One Place.",
     siteTitle: "DailyTools — Free Online Tools | Age Calculator, Word Tools, Wheels & Converters",
-    siteDescription: "Free online tools to calculate your age, unscramble words, generate creative names, spin random wheels and convert units. Fast, private and no sign-up.",
+    siteDescription: "Free online tools to calculate your age, unscramble words, generate creative names, spin random wheels and convert units. Fast, free and no sign-up — your inputs stay in your browser.",
     contactEmail: "", maintenance: false,
     sections: { popular: true, categories: true, allTools: true, why: true, faq: true },
     faqs: HOME_FAQS.map(f => ({ q: f.q, a: f.a })),
@@ -48,6 +48,21 @@ async function load(): Promise<SiteContent> {
           seo = { ...def.seo, ...parsed };
         } catch { /* keep defaults when the stored JSON is invalid */ }
       }
+      // Admin-editable FAQs and worked example (stored as JSON, validated on read).
+      let faqs = def.faqs;
+      if (row.faqs) {
+        try {
+          const parsed = JSON.parse(row.faqs) as { q: string; a: string }[];
+          if (Array.isArray(parsed) && parsed.every(f => typeof f?.q === "string" && typeof f?.a === "string") && parsed.length) faqs = parsed;
+        } catch { /* keep defaults when the stored JSON is invalid */ }
+      }
+      let example = def.example;
+      if (row.example) {
+        try {
+          const parsed = JSON.parse(row.example) as { input: string; result: string };
+          if (typeof parsed?.input === "string" && typeof parsed?.result === "string" && parsed.input) example = parsed;
+        } catch { /* keep defaults when the stored JSON is invalid */ }
+      }
       return {
         ...def,
         name: row.name || def.name, shortDescription: row.shortDescription || def.shortDescription,
@@ -55,7 +70,9 @@ async function load(): Promise<SiteContent> {
         instructions: row.instructions ? row.instructions.split("\n").filter(Boolean) : def.instructions,
         popular: row.isPopular, featured: row.isFeatured, active: row.isActive,
         order: row.displayOrder || def.order,
-        seoTitle: row.seoTitle || undefined, seoDescription: row.seoDescription || undefined,
+        seoTitle: row.seoTitle || def.seoTitle, seoDescription: row.seoDescription || def.seoDescription,
+        faqs, example,
+        accuracy: row.accuracy || def.accuracy,
         seo: {
           ...seo,
           how: row.explanation || seo.how,

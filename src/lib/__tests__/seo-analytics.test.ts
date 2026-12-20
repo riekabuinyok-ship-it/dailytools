@@ -28,8 +28,9 @@ describe("SEO", () => {
       expect(t.seo.who.length).toBeGreaterThan(20);
       expect(t.seo.limits.length).toBeGreaterThan(20);
       expect(t.instructions.length).toBeGreaterThanOrEqual(3);
-      expect(t.example.length).toBeGreaterThan(20);
-      expect(t.faqs.length).toBeGreaterThanOrEqual(3);
+      expect(t.example.input.length).toBeGreaterThan(5);
+      expect(t.example.result.length).toBeGreaterThan(5);
+      expect(t.faqs.length).toBeGreaterThanOrEqual(4);
     }
   });
 
@@ -57,15 +58,21 @@ describe("SEO", () => {
     expect(types).toContain("WebPage");
     expect(types).toContain("SoftwareApplication");
     expect(types).toContain("BreadcrumbList");
-    expect(types).not.toContain("FAQPage"); // only when explicitly enabled
+    // Every tool now ships genuine, unique FAQs, so FAQPage is emitted by default.
+    expect(types).toContain("FAQPage");
     const serialized = JSON.stringify(ld);
     expect(serialized).not.toMatch(/aggregateRating|review|ratingValue|award/i);
     const crumbs = ld["@graph"].find(g => g["@type"] === "BreadcrumbList") as { itemListElement: { position: number; name: string; item: string }[] };
     expect(crumbs.itemListElement.map(i => i.position)).toEqual([1, 2, 3]);
     expect(crumbs.itemListElement[2].item).toContain(`/age-calculators/age-calculator`);
 
-    const withFaq = toolJsonLd({ ...tool, faqSchema: true }, cat) as { "@graph": Record<string, unknown>[] };
-    expect(withFaq["@graph"].some(g => g["@type"] === "FAQPage")).toBe(true);
+    // The FAQ entries must be the tool's own questions, not invented ones.
+    const faq = ld["@graph"].find(g => g["@type"] === "FAQPage") as { mainEntity: { name: string; acceptedAnswer: { text: string } }[] };
+    expect(faq.mainEntity.map(q => q.name)).toEqual(tool.faqs.map(f => f.q));
+
+    // Administrators can still switch it off per tool.
+    const withoutFaq = toolJsonLd({ ...tool, faqSchema: false }, cat) as { "@graph": Record<string, unknown>[] };
+    expect(withoutFaq["@graph"].some(g => g["@type"] === "FAQPage")).toBe(false);
   });
 
   it("breadcrumbs build correct positions", () => {

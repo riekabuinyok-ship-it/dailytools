@@ -5,6 +5,8 @@
 export interface Guide {
   slug: string;
   title: string;
+  /** Optional shorter title for the <title> tag when the headline is too long for search results. */
+  seoTitle?: string;
   description: string;
   category: string;
   readingMinutes: number;
@@ -17,6 +19,7 @@ export const GUIDES: Guide[] = [
   {
     slug: "how-exact-age-is-calculated",
     title: "How exact age is calculated (and why dividing by 365 is wrong)",
+    seoTitle: "How exact age is calculated",
     description: "A plain-English explanation of calendar age arithmetic, leap years and month lengths — and how to calculate an exact age in years, months and days.",
     category: "age-calculators",
     readingMinutes: 4,

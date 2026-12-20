@@ -3,8 +3,13 @@ import Link from "next/link";
 import { getSiteContent } from "@/lib/content";
 import { CATEGORY_ICON, Icon } from "@/components/icon";
 import { PageHeader } from "@/components/page-header";
+import { pageMetadata } from "@/lib/metadata";
 export const revalidate = 3600;
-export const metadata: Metadata = { title: "Categories", description: "Browse DailyTools categories: Word Tools, Age Calculators, Name Generators, Random Wheels and Unit Converters.", alternates: { canonical: "/categories" } };
+export const metadata: Metadata = pageMetadata({
+  title: "Tool Categories",
+  description: "Browse DailyTools categories: Word Tools, Age Calculators, Name Generators, Random Wheels and Unit Converters.",
+  path: "/categories",
+});
 export default async function CategoriesPage() {
   const content = await getSiteContent();
   return (

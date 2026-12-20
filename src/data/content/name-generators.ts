@@ -1,0 +1,193 @@
+import type { ToolContent } from "../tool-content";
+
+/** Unique content for the eight Name Generator pages. */
+export const NAME_TOOLS_CONTENT: Record<string, ToolContent> = {
+  "random-name-generator": {
+    intro: "This generator assembles plausible full names from curated first-name and surname lists, so you can fill a test database, a story, a role-playing campaign or a classroom exercise without inventing them yourself. You choose how many names you want, whether they should be female, male, unisex or any, and which naming style the first names and surnames come from. Every batch is drawn in your browser with cryptographically secure randomness, and repeated names are removed before the list is shown.",
+    instructions: [
+      "Enter a number between 1 and 100 in “How many?” to set the size of the batch.",
+      "Choose a value in “Gender” — Any, Female, Male or Unisex — to decide which first-name list is used.",
+      "Pick a “Naming style”: General uses the mixed English-language lists, while Western, Spanish, Japanese, Indian and Arabic each bring their own first names and surnames.",
+      "Tick or untick “Include surname” for full names or first names only, then press “Generate names”. “Regenerate” draws a fresh batch with the same settings.",
+      "Copy a single name with the copy button beside it, or use “Copy all” to take the whole batch with you.",
+    ],
+    example: {
+      input: "How many? 10, Gender: Female, Naming style: General, Include surname ticked, then Generate names.",
+      result: "10 unique names, most of them a first name followed by a surname, such as Aria Taylor, Clara Edwards or Ivy Davis. A surname is attached about nine times out of ten, so an occasional entry comes back as a first name on its own.",
+    },
+    faqs: [
+      { q: "How are the names put together?", a: "A first name is drawn from the list that matches your Gender and Naming style choices, and a surname is drawn from the matching surname list. General uses the mixed lists; each named style uses its own first names and surnames, so a Japanese batch pairs Japanese first names with Japanese surnames. Duplicates are discarded, so a batch never shows the same name twice." },
+      { q: "Does “Include surname” guarantee a surname on every name?", a: "No. When the box is ticked a surname is attached roughly nine times out of ten, which keeps a batch from looking mechanical. Untick it and every result is a first name on its own." },
+      { q: "Why did I get fewer names than I asked for?", a: "Two things can limit a batch. The tool never returns more than 100 names, and a small list can run out of unique combinations — Spanish or Japanese first names without surnames, for example, can only fill a batch of about 20. Add surnames, switch to General or ask for a smaller number." },
+      { q: "What does Unisex mean when a naming style is selected?", a: "With General, Unisex uses the dedicated unisex list. With Western, Spanish, Japanese, Indian or Arabic there is no separate unisex list, so the male and female names for that style are combined." },
+      { q: "Are these the names of real people?", a: "No. They are random combinations of common names, so a result can coincide with a real person by chance. They are meant as placeholders for testing, writing and games, not as identity data." },
+      { q: "Can I reproduce a batch I liked?", a: "No. Names are chosen with cryptographically secure randomness and there is no seed, so every press of Generate names or Regenerate produces a different batch. Copy the names you want to keep before you regenerate." },
+      { q: "Are the names I type or generate private?", a: "Anything you enter is processed in your browser and is never sent to our servers. DailyTools does record anonymous aggregate usage counts for this tool, and optional analytics and advertising cookies may be loaded after you give consent." },
+    ],
+    accuracy: "The name lists are curated and generic: they are not a census-accurate sample of any population, no origin or popularity claims are made, and a style label only tells you which bundled list was used. Nothing is checked against real people, registers or trademarks, so a generated name may belong to someone in real life. Batches are capped at 100 names, and a small list may return fewer unique names than you asked for.",
+  },
+  "business-name-generator": {
+    intro: "Type one or two words that describe what you do and this tool combines them with industry word parts to produce a batch of company name ideas in seconds. You can aim for a modern, classic, playful or professional feel, and each press of the button gives you a fresh set to react to. It is a starting point for a shortlist rather than a naming service: nothing is checked against domain registries, trademarks or company registers.",
+    instructions: [
+      "Type one or two words into “Keyword(s)”. Punctuation is removed, and leaving the box empty falls back to the word Bright.",
+      "Choose an “Industry” so the prefixes and endings suit your sector: Tech, Food, Health, Creative, Finance, Retail or General.",
+      "Pick a “Style”: modern and professional both use the industry endings, classic adds endings such as & Co., Brothers and Partners, and playful swaps in Hub, Nest, Pop, Zap and Joy.",
+      "Press “Generate” for 20 suggestions, then “More ideas” for another 20 with the same settings.",
+      "Copy the names you like with the copy buttons or “Copy all”, and run your own availability checks before you commit to one.",
+    ],
+    example: {
+      input: "Keyword(s): fox, Industry: Tech, Style: modern, then Generate.",
+      result: "20 unique suggestions that mix your keyword with technology word parts, such as Vertexfox, fox Cloud, fox Stack or Apexfox. Around one in five is built only from the industry word parts, so expect a few entries such as NovaCo that do not contain your keyword.",
+    },
+    faqs: [
+      { q: "How are the business names generated?", a: "Each suggestion is built from one of six patterns that combine your keyword with an industry prefix, an ending and sometimes a middle word such as Works, Lab or Studio. The word parts come from small curated lists per industry, and duplicates are removed, so a batch of 20 is always 20 different names." },
+      { q: "Does the tool check whether a name or domain is available?", a: "No. It never checks domain names, trademarks, company registers or social handles, and a suggestion is not a claim that a name is free to use. Always run your own searches before you register anything or print it on a product." },
+      { q: "Why do some suggestions leave out my keyword?", a: "One of the six patterns pairs an industry prefix with a middle word and ignores the keyword altogether. In a typical batch that accounts for around one suggestion in five, so scan the list rather than expecting every line to contain your word." },
+      { q: "What is the difference between modern and professional?", a: "None in the words used: both draw from the same industry prefixes and endings, so they produce the same kind of name. Choose classic for endings such as & Co. and Partners, or playful for Hub, Nest, Pop, Zap and Joy." },
+      { q: "Why does my keyword appear in lower case?", a: "The keyword is inserted as you typed it, with punctuation removed. Typing Fox rather than fox keeps the capital letter, giving results such as FoxAI, FoxStack and Fox Cloud, which usually read better on a logo or a letterhead." },
+      { q: "How many ideas do I get, and can I ask for more?", a: "Each press returns 20 names. Use “More ideas” for another batch with the same settings; the results are random, so the next batch will differ." },
+      { q: "Are my keywords kept private?", a: "Your keywords are processed in your browser and are never sent to our servers. DailyTools does record anonymous aggregate usage counts for this tool, and optional analytics and advertising cookies may be loaded after you give consent." },
+    ],
+    accuracy: "Suggestions are rule-based combinations of a small set of curated word parts, so they are generic and can coincide with existing businesses. No domain, trademark, company-register or handle availability is checked or implied. Some suggestions do not contain your keyword, and the keyword keeps the capitalisation you typed.",
+  },
+  "baby-name-generator": {
+    intro: "Instead of rolling dice, this page lets you browse a curated list of boy, girl and unisex names and narrow it down by first letter and exact length. The list updates as soon as you change a filter, so you can sweep through the alphabet quickly and keep the names that catch your eye. Saved favourites stay in your own browser, which makes it easy to compare a shortlist with someone else later.",
+    instructions: [
+      "Choose a “Category” — Boy names, Girl names or Unisex names. The list changes immediately.",
+      "Type a single character into “First letter” to keep only names that start with it. The filter is not case-sensitive, so a and A behave the same way.",
+      "Enter a number in “Length” to keep only names with exactly that many characters, or leave it blank for any length.",
+      "Click the heart beside a name to save it as a favourite, and click it again to remove it. The line above the list shows how many names match and how many favourites are saved on this device.",
+      "When you have a shortlist, use “Copy favourites” to copy the saved names as a list you can paste into notes or a message.",
+    ],
+    example: {
+      input: "Category: Girl names, First letter: A, Length: left blank.",
+      result: "12 names in alphabetical order: Abigail, Alexis, Alice, Amanda, Amber, Amy, Andrea, Angela, Anna, Aria, Ashley and Aurora. Adding Length: 5 narrows the same list to Alice and Amber.",
+    },
+    faqs: [
+      { q: "Why is there no generate button?", a: "The list is filtered live, so there is nothing to generate: change Category, First letter or Length and the results update straight away. The same filters always show the same names, in alphabetical order." },
+      { q: "How many names are in each list?", a: "After duplicates are removed there are 113 girl names, 99 boy names and 144 unisex names. The lists are curated and deliberately small rather than exhaustive." },
+      { q: "Why does it say no names match those filters?", a: "The Length filter is exact, and the bundled names run from three to eleven characters, so a length such as 2 or 15 returns nothing. Some letters also have no entries in a category — the girl list, for example, has no names beginning with Z or Q. Clear the letter or the length to widen the search." },
+      { q: "Where are my favourites stored?", a: "In this browser only, using local storage on your device. They are not uploaded, not synced to other devices and not visible to anyone else, and clearing your browser data for the site removes them, so copy the list if you want to keep it." },
+      { q: "Are the names ranked by popularity, and do they come with meanings?", a: "No. The lists are not popularity-ranked, and no meanings, origins or statistics are provided. Treat them as a prompt for your own research rather than a definitive guide." },
+      { q: "Can I use these names for characters as well as babies?", a: "Yes. Writers and game masters often use the same lists for characters, and the letter and length filters are just as useful when you need a naming convention for a cast." },
+      { q: "Is anything I do here uploaded?", a: "No. The filters you choose and the favourites you save stay in your browser and are never sent to our servers. DailyTools does record anonymous aggregate usage counts for this tool, and optional analytics and advertising cookies may be loaded after you give consent." },
+    ],
+    accuracy: "The lists are curated rather than exhaustive or census-based, they are not ranked by popularity, and no meaning or origin is claimed for any name. Favourites are saved only in this browser and are lost if you clear site data. Nothing here checks whether a name is unusual, already in use or registered anywhere.",
+  },
+  "username-generator": {
+    intro: "A good handle is short, memorable and consistent across the accounts you care about, and this tool gives you a batch of candidates built from a word you already like. Choose a style, decide whether numbers and a symbol should be added, and cap the length if a platform is strict about it. Every suggestion is generated in your browser from your keyword, so you can try a dozen variations without signing up anywhere.",
+    instructions: [
+      "Type a word into “Preferred keyword”. It is lower-cased, stripped of anything that is not a letter or digit, and cut to twelve characters; an empty box uses user.",
+      "Choose a “Style”: Clean keeps your word alone, Playful adds a short prefix or suffix, Professional adds an ending such as studio or labs, and Gamer wraps the word in tags.",
+      "Set “How many?” between 1 and 100, and use “Max length (blank = any)” if a platform limits handle length — anything longer is trimmed.",
+      "Tick “Add numbers” to append a number, tick “Add a symbol” to append one of _ . - ! #, or leave both unticked for a plain word.",
+      "Press “Generate usernames”, copy the ones you like, and check on the platform itself whether a handle is free.",
+    ],
+    example: {
+      input: "Preferred keyword: nova, Style: Playful, How many? 20, Max length: blank, Add numbers ticked, Add a symbol unticked, then Generate usernames.",
+      result: "20 unique handles, each containing nova with a short prefix or suffix and ending in a two- or three-digit number, such as heynovaify785, itsnovazz545 or novahq584. Nothing is checked against any platform, so treat the batch as ideas.",
+    },
+    faqs: [
+      { q: "How are the usernames built?", a: "Your keyword is cleaned and then combined with style-specific pieces: Playful adds a short prefix and/or suffix, Professional adds an ending such as studio, labs or media, Gamer puts a tag on each side, and Clean uses the word on its own. Numbers and a symbol are appended afterwards, and a maximum length trims the finished handle." },
+      { q: "Does the tool check whether a username is available?", a: "No. It has no connection to any platform, so it cannot know whether a handle is taken, reserved or allowed. Always try the name on the service itself." },
+      { q: "Why did I get fewer handles than I asked for?", a: "Two settings can exhaust the variations. A very short maximum length makes handles collide — a maximum of 4 characters returned 8 results when 20 were requested — and Clean with both boxes unticked can only produce the keyword itself. Add numbers, allow a longer length or pick another style." },
+      { q: "What happens to punctuation, spaces and capitals in my keyword?", a: "Everything is lower-cased, spaces and punctuation are removed, and the word is cut to twelve characters, so Nova 42! becomes nova42. If nothing usable is left, the tool falls back to user." },
+      { q: "Do the numbers and the symbol always appear?", a: "They are appended in that order and the maximum length is applied last, so a tight limit can cut them off. Numbers fall between 10 and 909, and the symbol is one of _ . - ! #." },
+      { q: "Which style should I choose?", a: "Clean suits a personal brand, Professional suits work accounts, Playful is a good default for social handles, and Gamer is built for tags. You can run the same keyword through each style and compare the batches." },
+      { q: "Is the keyword I type sent anywhere?", a: "No. It is processed in your browser and is never sent to our servers. DailyTools does record anonymous aggregate usage counts for this tool, and optional analytics and advertising cookies may be loaded after you give consent." },
+    ],
+    accuracy: "Suggestions are assembled from a small set of prefixes, suffixes, tags and numbers, so they are generic and may already be in use. No availability, trademark or handle check is performed on any platform. A short maximum length or a restrictive style can return fewer handles than you requested.",
+  },
+  "fantasy-name-generator": {
+    intro: "World-building runs on names, and this tool invents them from syllable pools tuned to the thing you are naming. Pick a type — a character, a kingdom, a city, a medieval person or something magical — and it returns a batch of twenty fresh names each time you press the button. The names are assembled rather than looked up, so they do not belong to any existing book, film or game.",
+    instructions: [
+      "Choose a “Name type”: Fantasy character, Kingdom, City, Medieval or Magical.",
+      "Press “Generate” to assemble 20 names from the syllable pool for that type.",
+      "Press “Generate” again for a fresh batch, or switch “Name type” to compare characters, places and magical names in one sitting.",
+      "Copy the names you want with the copy button beside each one, or “Copy all” to take the whole batch into your notes.",
+    ],
+    example: {
+      input: "Name type: Kingdom, then Generate.",
+      result: "20 unique place names built from invented syllables, such as Garthalathheim Kingdom, Mirricvenia Realm or Athlandia. About a third end in Kingdom, a third in Realm and the rest have no suffix at all.",
+    },
+    faqs: [
+      { q: "How are the names created?", a: "Each name is assembled from two or three syllables drawn from a pool that belongs to the chosen type, followed by an ending from a second pool, and the first letter is capitalised. Kingdom names may also gain Kingdom or Realm on the end. The randomness comes from your browser's cryptographically secure generator, so no two batches are identical." },
+      { q: "Do these names come from existing fantasy worlds?", a: "No. Nothing is copied from published books, films or games, and no name is drawn from a dictionary of fictional characters. A result can still coincide with a name you have seen elsewhere by chance." },
+      { q: "What is the difference between the five types?", a: "Each type has its own syllable and ending pools. Character names are short — roughly six to nine letters — while Kingdom, City, Medieval and Magical names are longer compounds, and only Kingdom names can carry a Kingdom or Realm suffix." },
+      { q: "How many names do I get, and can a name repeat?", a: "You get 20 names per press, and duplicates are removed within a batch, so a batch never shows the same name twice. Across batches repeats are possible, because the pools are small." },
+      { q: "Some names look unpronounceable — is that a fault?", a: "No. Compound place names can repeat a syllable or run long, which is normal for assembled names. Use them as raw material: keep the part you like, change an ending and combine two suggestions." },
+      { q: "Can I use these names in my own writing or game?", a: "Yes. The names are generated on the fly and are yours to use, though it is worth searching any name you plan to publish prominently in case it already belongs to a well-known character." },
+      { q: "Are the names I generate private?", a: "Yes — nothing is sent to our servers, and the names exist only in your browser until you copy them. DailyTools does record anonymous aggregate usage counts for this tool, and optional analytics and advertising cookies may be loaded after you give consent." },
+    ],
+    accuracy: "Names are assembled from small syllable pools, so they are invented rather than researched and can sound repetitive or collide with names from existing fiction. Nothing is checked against published works, trademarks or place-name registers. A batch always contains 20 unique names, but repeats across batches are possible.",
+  },
+  "gaming-name-generator": {
+    intro: "Whether you want a clean handle for a new account, a clan-style name for a squad or a tagged name for a competitive ladder, this tool builds options from your own word. Type your name or a keyword, pick a style, and it returns a batch you can copy straight into a game. It is quick to iterate: change the style, press the button again and compare the results.",
+    instructions: [
+      "Type your name or a word into “Keyword / your name”; leaving it blank uses Player.",
+      "Choose a “Style”: Clean for your word alone, Clan style for a word joined to your name with an underscore, Tagged / “sweaty” for a tag on each side, or Word + numbers for a word, your name and a number.",
+      "Press “Generate gaming names” for a batch, then press it again for a different set with the same settings.",
+      "Copy a name with its copy button or use “Copy all”, then check in the game or on the platform whether the handle is free.",
+    ],
+    example: {
+      input: "Keyword / your name: Ace, Style: Tagged / “sweaty”, then Generate gaming names.",
+      result: "20 unique tags with a short tag before and after your name, such as ProAceTTV, iiAceFPS or xAceMC. The tags come from a fixed list that includes TTV, Pro, GG, FPS, MC, YT, Zz, ii, x and _FN.",
+    },
+    faqs: [
+      { q: "How are gaming names generated?", a: "Your keyword is trimmed and capitalised, then combined according to the style: Clean returns the capitalised word, Clan style puts one of twelve words such as Shadow, Nova or Viper in front with an underscore, Tagged adds a tag on each side, and Word + numbers puts a word and a number from 0 to 98 after your name. Duplicates are removed." },
+      { q: "Why did Clean give me only one name?", a: "Clean simply capitalises your keyword, so there is only one possible result — Ace, or Player if the box is empty. Use Clan style, Tagged or Word + numbers if you want variations." },
+      { q: "Why does Clan style stop at twelve names?", a: "Clan names are built from a list of twelve words, so there are only twelve distinct combinations for one keyword. Tagged and Word + numbers have far more combinations and return the full 20." },
+      { q: "Does it check whether a gamertag is available?", a: "No. Nothing is checked against any game, console network or platform, so a name may already be taken. Try it in the game before you commit to it." },
+      { q: "What happens if my keyword has spaces or capitals?", a: "The keyword is used as typed, apart from the first letter being capitalised and the rest lower-cased, so my name becomes My name and FALCONS becomes Falcons. Remove spaces yourself if a platform does not allow them." },
+      { q: "Are the words safe to use in any game?", a: "The word and tag lists are generic — animals, elements and gaming abbreviations — and contain nothing offensive. Check a platform's own naming rules before you settle on a handle." },
+      { q: "Does the tool send my name anywhere?", a: "No. Your name or keyword is processed in your browser and is never sent to our servers. DailyTools does record anonymous aggregate usage counts for this tool, and optional analytics and advertising cookies may be loaded after you give consent." },
+    ],
+    accuracy: "Names are built from a small fixed list of words and tags, so results are generic and may already be used by other players. No availability or naming-rule check is made on any platform. Clean returns a single name and Clan style at most twelve, so the batch size depends on the style you choose.",
+  },
+  "team-name-generator": {
+    intro: "Naming a team takes longer than it should, and this tool shortcuts the awkward part: pick a context, optionally add your own word, and it returns a batch of ready-made names. The suggestions pair a descriptive adjective with an animal, a school word or a workplace word, which is enough for a five-a-side side, a quiz team or a project group. Copy the one that fits, or run it again until something sticks.",
+    instructions: [
+      "Choose a “Context”: Sports, School, Workplace or Competition.",
+      "Leave “Keyword (optional)” empty for adjective-and-noun names that suit that context, or type your own word — a club, school or company name — to build names around it. When a keyword is present the Context setting no longer changes the results.",
+      "Press “Generate team names” for a batch, and press it again for a different set.",
+      "Copy the name you want with its copy button or “Copy all”, and check that no team you know already uses it before printing it on kit.",
+    ],
+    example: {
+      input: "Context: Sports, Keyword: left blank, then Generate team names.",
+      result: "20 unique two-word names that pair an adjective with an animal, such as Bold Hawks, Silent Falcons or Golden Titans. Typing Falcons into Keyword instead returns 18 names built around that word, such as Falcons Raptors.",
+    },
+    faqs: [
+      { q: "How are team names put together?", a: "Without a keyword the tool pairs one of ten adjectives — Mighty, Swift, Bold, Fiery, Silent, Golden, Iron, Lucky, Wild and Radiant — with a noun for the context: animals for Sports and Competition, words such as Champions, Scholars and Pioneers for School, and Minds, Builders, Spark, Crew or Unit for Workplace. Duplicates are removed." },
+      { q: "Why do I only get 18 names when I add a keyword?", a: "With a keyword the tool pairs your word with one of twelve animals or six school words, which gives 18 possible names, and the Context setting no longer changes anything. Clear the keyword if you want the context-based names back." },
+      { q: "What is the difference between Sports and Competition?", a: "Nothing in the words used: both pair an adjective with an animal. School and Workplace each have their own noun lists." },
+      { q: "Does it check whether a team name is already used?", a: "No. The suggestions are generic and can coincide with an existing club, league or company team. Search the name before you order kit, enter a competition or print a banner." },
+      { q: "How is my keyword capitalised?", a: "The first letter is capitalised and the rest is lower-cased, so red sox becomes Red sox and FALCONS becomes Falcons. Type it the way you want it to appear if that matters." },
+      { q: "Can I use these names for quizzes, hackathons or work groups?", a: "Yes. Workplace and Competition are aimed at those settings, and School works for houses, form groups and student clubs as well as for sports teams." },
+      { q: "Is the keyword I type private?", a: "Yes — it is processed in your browser and is never sent to our servers. DailyTools does record anonymous aggregate usage counts for this tool, and optional analytics and advertising cookies may be loaded after you give consent." },
+    ],
+    accuracy: "Names come from short curated word lists, so they are generic and can match existing teams. Nothing is checked against leagues, schools, companies or trademarks. A keyword batch is limited to 18 names and ignores the Context setting.",
+  },
+  "brand-name-generator": {
+    intro: "One-word names are easier to put on a product, an app icon and a domain, and this tool strips the spaces out of keyword-based suggestions to give you exactly that. Enter a word that captures the feeling of what you are making, choose an industry, and it returns a batch of compact names to react to. Because the names are rule-based combinations, they are a prompt for a shortlist rather than a finished brand identity.",
+    instructions: [
+      "Type a word into “Keyword”; punctuation is removed, and an empty box falls back to Bright.",
+      "Choose an “Industry” — Tech, Food, Health, Creative, Finance, Retail or General — so the word parts match your sector.",
+      "Press “Generate brand names” for 20 one-word suggestions, and press it again for a new batch.",
+      "Copy the names you like with the copy buttons or “Copy all”, then check domains, trademarks and app-store availability yourself before you commit.",
+    ],
+    example: {
+      input: "Keyword: bloom, Industry: Health, then Generate brand names.",
+      result: "20 one-word suggestions with the spaces removed, such as Calmbloom, bloomCare or VitalbloomHealth. Because spacing is stripped after the names are built, a batch can contain a repeat — two names that differed only by a space collapse into the same word.",
+    },
+    faqs: [
+      { q: "How are brand names generated?", a: "The tool builds keyword combinations from industry prefixes, endings and middle words, then removes every space so each result is a single word. The word parts come from small curated lists, and the batch is drawn with cryptographically secure randomness." },
+      { q: "Why does the same name appear twice in a batch?", a: "Names are de-duplicated before the spaces are removed, so two suggestions that differ only by spacing — a joined version and a spaced version, for example — can end up identical. A batch still shows 20 entries; simply skip the repeats." },
+      { q: "Does it check domains, trademarks or app stores?", a: "No. No domain, trademark, company-register, handle or app-store check is performed, and nothing here suggests that a name is free to use. Do your own searches before you spend money on a name." },
+      { q: "How is this different from the Business Name Generator?", a: "This tool always produces one-word names in the modern style. The Business Name Generator keeps the spaces, can add endings such as & Co., and also offers classic, playful and professional variants." },
+      { q: "Does every name contain my keyword?", a: "No. One pattern combines an industry prefix with a middle word and ignores the keyword, which in practice is around one suggestion in five. Scan the batch for the names that keep your word." },
+      { q: "Can I use these names for products and apps as well as companies?", a: "Yes. One-word names are common for products, apps, podcasts and newsletters; treat the batch as a starting point and test your shortlist with real customers." },
+      { q: "Are the keyword and the names it produces private?", a: "Yes — both stay in your browser and are never sent to our servers. DailyTools does record anonymous aggregate usage counts for this tool, and optional analytics and advertising cookies may be loaded after you give consent." },
+    ],
+    accuracy: "Suggestions are rule-based combinations of a small curated vocabulary, so they are generic and may coincide with existing brands. No domain, trademark, company-register or app-store availability is checked or implied. Spaces are removed after de-duplication, so a batch of 20 can contain a repeated name, and around one suggestion in five may not contain your keyword.",
+  },
+};

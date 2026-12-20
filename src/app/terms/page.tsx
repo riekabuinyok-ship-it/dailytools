@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
+import { pageMetadata } from "@/lib/metadata";
 import { PageHeader } from "@/components/page-header";
-export const metadata: Metadata = { title: "Terms of Service", description: "Terms governing use of DailyTools.", alternates: { canonical: "/terms" } };
+export const metadata: Metadata = pageMetadata({ title: "Terms of Service", description: "Terms governing your use of DailyTools, including acceptable use, intellectual property, disclaimers and limitation of liability.", path: "/terms" });
 export default function TermsPage() {
   return (
     <div>

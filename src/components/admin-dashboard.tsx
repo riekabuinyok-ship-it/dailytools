@@ -40,6 +40,7 @@ export function AdminDashboard({ data }: { data: DashData }) {
         <div><h1 className="text-3xl font-extrabold">Admin Dashboard</h1><p className="text-sm text-on-surface-variant">Signed in as {data.email}{data.dbAvailable ? "" : " · DATABASE_URL not configured — public tools still work; persistence actions will explain how to enable them."}</p></div>
         <div className="flex flex-wrap items-center gap-2">
           <Link href="/admin/analytics" className="rounded-full border border-outline-variant bg-surface px-4 py-2 text-sm font-semibold text-on-surface hover:border-primary hover:text-primary">Analytics</Link>
+          <Link href="/admin/seo" className="rounded-full border border-outline-variant bg-surface px-4 py-2 text-sm font-semibold text-on-surface hover:border-primary hover:text-primary">SEO audit</Link>
           <Link href="/admin/statistics" className="rounded-full border border-outline-variant bg-surface px-4 py-2 text-sm font-semibold text-on-surface hover:border-primary hover:text-primary">Usage statistics</Link>
           <Link href="/admin/settings" className="rounded-full border border-outline-variant bg-surface px-4 py-2 text-sm font-semibold text-on-surface hover:border-primary hover:text-primary">Settings</Link>
           <Button variant="secondary" onClick={logout}><Icon name="logout" className="text-[16px]" /> Sign out</Button>

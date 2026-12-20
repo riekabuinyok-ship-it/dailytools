@@ -70,6 +70,9 @@ export default async function ToolPage({ params }: { params: { category: string;
                 <span className="font-mono text-label-sm uppercase text-primary">{cat.name}</span>
                 <h1 className="font-headline text-headline-lg-mobile text-on-surface lg:text-headline-lg">{tool.name}</h1>
                 <p className="max-w-prose font-body text-body-md text-on-surface-variant">{tool.fullDescription}</p>
+                <p className="max-w-prose font-body text-body-sm text-on-surface-variant">
+                  What you enter is processed in your browser and is never sent to us. Anonymous usage counts for this tool are recorded so the statistics above stay accurate.
+                </p>
               </div>
             </div>
             <div className="flex shrink-0 items-center gap-gutter-sm">
@@ -117,6 +120,12 @@ export default async function ToolPage({ params }: { params: { category: string;
                 <h3 className="font-headline text-title-md text-on-surface">Limitations</h3>
                 <p className="mt-gutter-xs font-body text-body-md text-on-surface-variant">{tool.seo.limits}</p>
               </div>
+              {tool.accuracy && (
+                <div>
+                  <h3 className="font-headline text-title-md text-on-surface">Accuracy</h3>
+                  <p className="mt-gutter-xs font-body text-body-md text-on-surface-variant">{tool.accuracy}</p>
+                </div>
+              )}
             </div>
 
             <div className="flex flex-col gap-gutter-xs">
@@ -134,8 +143,9 @@ export default async function ToolPage({ params }: { params: { category: string;
             <div className="flex items-start gap-gutter-sm rounded border border-outline-variant bg-secondary-container p-gutter-md">
               <Icon name="lightbulb" className="mt-0.5 shrink-0 text-[20px] text-primary" />
               <div>
-                <span className="block font-mono text-label-sm uppercase text-on-secondary-container">Example</span>
-                <p className="mt-gutter-xs font-body text-body-sm text-on-secondary-container">{tool.example}</p>
+                <span className="block font-mono text-label-sm uppercase text-on-secondary-container">Worked example</span>
+                <p className="mt-gutter-xs font-body text-body-sm text-on-secondary-container"><strong className="font-semibold">Input:</strong> {tool.example.input}</p>
+                <p className="mt-gutter-xs font-body text-body-sm text-on-secondary-container"><strong className="font-semibold">Result:</strong> {tool.example.result}</p>
               </div>
             </div>
           </div>

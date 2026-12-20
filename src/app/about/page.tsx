@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
+import { pageMetadata } from "@/lib/metadata";
 import { PageHeader } from "@/components/page-header";
-export const metadata: Metadata = { title: "About DailyTools", description: "DailyTools is a free collection of everyday online tools — word tools, age calculators, name generators, random wheels and unit converters.", alternates: { canonical: "/about" } };
+export const metadata: Metadata = pageMetadata({ title: "About DailyTools", description: "DailyTools is a free collection of everyday online tools — word tools, age calculators, name generators, random wheels and unit converters.", path: "/about" });
 export default function AboutPage() {
   return (
     <div>

@@ -163,7 +163,7 @@ export function Footer({ tools = TOOLS, contactEmail = "" }: { tools?: ToolDef[]
           <p className="font-body text-body-sm text-on-surface-variant">Everyday tools. One simple destination. Free calculators, word tools, name generators, random wheels, and converters — no sign-up, no paywalls.</p>
           <div className="inline-flex items-center gap-gutter-xs">
             <span className="h-2 w-2 rounded-full bg-success" aria-hidden />
-            <span className="font-mono text-label-sm uppercase text-on-surface-variant">All tools free &amp; private</span>
+            <span className="font-mono text-label-sm uppercase text-on-surface-variant">All tools free · inputs stay on your device</span>
           </div>
         </div>
         <nav aria-label="Tool categories" className="flex flex-col gap-gutter-sm">

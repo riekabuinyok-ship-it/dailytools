@@ -16,7 +16,8 @@
     "admin:hash": "tsx scripts/hash-password.ts",
     "dict:build": "tsx scripts/build-dictionary.ts",
     "icons:fetch": "tsx scripts/fetch-icons.ts",
-    "icons:build": "tsx scripts/build-icons.ts"
+    "icons:build": "tsx scripts/build-icons.ts",
+    "seo:audit": "tsx scripts/seo-audit.ts"
   },
   "prisma": {
     "seed": "tsx prisma/seed.ts"

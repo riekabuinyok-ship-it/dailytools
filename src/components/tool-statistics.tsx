@@ -135,11 +135,13 @@ export function ToolStatistics({ slug, name }: { slug: string; name: string }) {
                   {tile.label}
                 </span>
                 {stats ? (
-                  <p className="font-headline text-headline-md tabular-nums text-on-surface">
+                  <p className="min-h-[30px] font-headline text-headline-md tabular-nums text-on-surface">
                     <AnimatedNumber value={value} format={tile.format} />
                   </p>
                 ) : (
-                  <span className="block h-8 w-24 animate-pulse rounded bg-surface-container" aria-hidden />
+                  <p className="min-h-[30px] font-headline text-headline-md" aria-hidden>
+                    <span className="block h-[30px] w-24 animate-pulse rounded bg-surface-container" />
+                  </p>
                 )}
               </div>
             );

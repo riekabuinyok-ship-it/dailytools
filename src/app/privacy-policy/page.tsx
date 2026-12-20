@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
+import { pageMetadata } from "@/lib/metadata";
 import { PageHeader } from "@/components/page-header";
-export const metadata: Metadata = { title: "Privacy Policy", description: "How DailyTools handles information, cookies, analytics and advertising.", alternates: { canonical: "/privacy-policy" } };
+export const metadata: Metadata = pageMetadata({ title: "Privacy Policy", description: "How DailyTools handles information, cookies, analytics and advertising.", path: "/privacy-policy" });
 export default function PrivacyPage() {
   return (
     <div>
@@ -9,10 +10,16 @@ export default function PrivacyPage() {
         <div className="surface prose p-6 sm:p-10">
           <h2>Tool inputs stay on your device</h2>
           <p>DailyTools tools run in your browser. The text you count, dates you calculate, names you pick and lists you spin are processed locally and are <strong>not sent to or stored on our servers</strong>. A few preferences may be saved in your browser&apos;s local storage on your device (theme, wheel entries, baby-name favourites, and an anonymous random session identifier used only to count tool usage).</p>
+          <h2>Three different kinds of data — and what each one contains</h2>
+          <ul>
+            <li><strong>Private inputs (never collected):</strong> words, names, dates of birth, wheel entries, numbers and any other value you type into a tool. These are processed in your browser only and are never transmitted to us or to any analytics or advertising service.</li>
+            <li><strong>Anonymous usage counts (always recorded):</strong> when you successfully use a tool we increment aggregate counters such as “total searches”, “spins today” or “conversions this month”. These counters contain no personal data, no identifiers and no tool inputs — only totals — and they power the public “Worldwide Usage” figures on each tool page. They are kept indefinitely because they cannot identify anyone.</li>
+            <li><strong>Optional analytics and advertising cookies (consent only):</strong> detailed event analytics and advertising cookies are loaded only if you accept them in the cookie banner, and you can withdraw consent at any time from “Cookie preferences” in the footer.</li>
+          </ul>
           <h2>Information we collect</h2>
           <ul>
             <li><strong>Contact form:</strong> name, email address, subject and message — used only to reply to you. Stored only if database persistence is configured; never sold.</li>
-            <li><strong>Anonymous usage counts:</strong> which tool page was viewed and an opaque hashed session ID, without tool inputs or unnecessary personal data. Used to understand which tools are popular.</li>
+            <li><strong>Anonymous page-view counts:</strong> which tool page was viewed and an opaque session ID, without tool inputs or unnecessary personal data. Used to understand which tools are popular.</li>
             <li><strong>Server logs:</strong> standard technical logs (such as IP address and user agent) may be kept briefly by our hosting provider for security and operation.</li>
             <li><strong>Admin accounts:</strong> administrator name, email, hashed password and activity logs, stored securely and never exposed publicly.</li>
           </ul>

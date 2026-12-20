@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
+import { pageMetadata } from "@/lib/metadata";
 import { PageHeader } from "@/components/page-header";
-export const metadata: Metadata = { title: "Cookie Policy", description: "How DailyTools uses cookies and local storage.", alternates: { canonical: "/cookie-policy" } };
+export const metadata: Metadata = pageMetadata({ title: "Cookie Policy", description: "How DailyTools uses cookies and local storage, which ones are essential, and how to change your analytics and advertising preferences.", path: "/cookie-policy" });
 export default function CookiePage() {
   return (
     <div>

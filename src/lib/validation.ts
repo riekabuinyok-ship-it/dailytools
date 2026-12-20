@@ -28,6 +28,9 @@ export const toolSchema = z.object({
   // SEO + indexing controls
   seoKeywords: toolSeoSchema.optional(),
   explanation: z.string().max(5000).default(""), whoItsFor: z.string().max(2000).default(""), limitations: z.string().max(2000).default(""),
+  accuracy: z.string().max(2000).default(""),
+  example: z.object({ input: z.string().max(500), result: z.string().max(1000) }).optional(),
+  faqs: z.array(z.object({ q: z.string().trim().min(1).max(300), a: z.string().trim().min(1).max(2000) })).max(12).optional(),
   noIndex: z.coerce.boolean().default(false), canonicalOverride: z.string().max(300).default(""),
   sitemapInclude: z.coerce.boolean().default(true), isUnavailable: z.coerce.boolean().default(false), faqSchema: z.coerce.boolean().default(false),
 });

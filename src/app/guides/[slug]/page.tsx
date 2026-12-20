@@ -12,11 +12,12 @@ export function generateStaticParams() { return GUIDES.map(g => ({ slug: g.slug 
 export function generateMetadata({ params }: { params: { slug: string } }): Metadata {
   const g = guideBySlug(params.slug);
   if (!g) return { title: "Guide not found", robots: { index: false, follow: false } };
+  const seoTitle = g.seoTitle ?? g.title;
   return {
-    title: g.title, description: g.description,
+    title: seoTitle, description: g.description,
     alternates: { canonical: `/guides/${g.slug}` },
-    openGraph: { title: g.title, description: g.description, url: `/guides/${g.slug}`, type: "article" },
-    twitter: { card: "summary_large_image", title: g.title, description: g.description },
+    openGraph: { title: `${seoTitle} | DailyTools`, description: g.description, url: `/guides/${g.slug}`, type: "article", siteName: "DailyTools" },
+    twitter: { card: "summary_large_image", title: `${seoTitle} | DailyTools`, description: g.description },
   };
 }
 
