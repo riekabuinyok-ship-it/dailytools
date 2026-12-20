@@ -92,7 +92,30 @@
 ## 4. Not verified / known limitations
 
 - **Field Core Web Vitals were not measured.** Only Lighthouse lab data is reported; real-user CWV requires traffic and a CrUX report.
-- **Total Blocking Time remains high** (430 ms homepage, 490 ms tool page) — this is JavaScript hydration cost and is the main remaining performance weakness.
+- **Total Blocking Time remains the main performance weakness** (210–640 ms across lab runs, which vary run to run).
 - **The production database is not connected yet**, so the public usage statistics show zero and admin content editing is unavailable until `DATABASE_URL` is set.
 - **Content was verified by script, not by a human editor.** Every example and numeric claim was executed against the real logic, but the prose has not been independently proofread.
 - Sitemap and robots.txt revalidate hourly; changes to tools appear after the next revalidation.
+
+---
+
+# Second review (20 December 2026, later)
+
+## A. Issues found and fixed
+
+| # | Severity | Issue | Affected URL(s) | Status |
+|---|---|---|---|---|
+| 26 | High | The age breakdown could return a **negative day count** for month-end dates (31 January → 1 March gave 1 month and −2 days). | `/age-calculators/age-calculator`, `/age-calculators/age-difference-calculator` | **Fixed** — month arithmetic now overflows to the first day of the next month, so every component is zero or positive. The 29 February policy is unchanged. |
+| 27 | Medium | Entering a future date of birth showed the misleading error “Target date cannot be before the date of birth”. | `/age-calculators/*` | **Fixed** — the future-date-of-birth rule is checked first and reports “Date of birth cannot be in the future.” |
+| 28 | Medium | The date policy was described inconsistently and the limitations text implied no date may be in the future. | `/age-calculators/age-calculator` | **Fixed** — one policy everywhere: date of birth cannot be in the future; age-on date may be past, today or future; age-on date cannot precede the date of birth. |
+| 29 | Medium | The Word Unscrambler FAQ mentioned APPEAL, which cannot be built from five letters. | `/word-tools/word-unscrambler` | **Fixed** — the example uses A E L P P and APPEAL is no longer mentioned anywhere on the page. |
+| 30 | High | `tailwind-merge` discarded semantic text colours whenever a font-size class was present, so primary buttons rendered dark text on the primary blue at **1.77:1 contrast**. | every page using the `Button` component | **Fixed** — semantic colours and the custom type scale are registered with tailwind-merge. Lighthouse accessibility on the age calculator page went from 97 to **100**. |
+| 31 | Medium | Privacy wording differed between the homepage, tool pages, banner and policy. | site-wide | **Fixed** — one statement everywhere, plus a “How this page handles your data” panel on every tool page covering inputs, usage counts, page-view identifiers and consent-gated cookies. |
+
+## B. Verification
+
+- `npm run content:audit` — 36 tools, **0 outstanding issues**. Every worked example is executed against the real tool logic; the verifier was negative-tested (an injected wrong count and a non-existent word were both caught).
+- `npm run seo:audit -- https://www.dailytools.art` — 53 pages, 0 errors, 0 warnings, 0 broken links.
+- Unit tests: 53 passing, including new age-policy and month-end regression tests.
+- Lighthouse (mobile, lab): age calculator page **95 / 100 / 100**, CLS 0; homepage 81–87 across runs, accessibility 100, SEO 100.
+
