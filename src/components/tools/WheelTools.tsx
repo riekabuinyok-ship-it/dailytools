@@ -6,9 +6,11 @@ import { parseList, makeTeams, pickWinners, randomNumbers, ClassroomPicker, dedu
 import { secureRandomInt, shuffleSecure } from "@/lib/utils";
 import { trackToolEvent } from "@/lib/analytics";
 import { recordToolActivity } from "@/lib/tool-usage";
+import { WinnerPopup } from "@/components/wheel-celebration";
 
 // Harmonious cobalt wheel palette (matches the design system)
 const SLICE_PALETTE = ["#0037B0", "#006591", "#1D4ED8", "#047857", "#B45309", "#4338CA", "#0284C7", "#7F2500"];
+const CELEBRATE_KEY = "dt-wheel-celebrate";
 
 export function SpinWheel({ title, initial, allowRemove = true, storageKey }: { title: string; initial: string[]; allowRemove?: boolean; storageKey?: string }) {
   const [text, setText] = useState(() => initial.join("\n"));
@@ -19,7 +21,13 @@ export function SpinWheel({ title, initial, allowRemove = true, storageKey }: { 
   const [autoRemove, setAutoRemove] = useState(false);
   const [history, setHistory] = useState<string[]>([]);
   const [toast, setToast] = useState<string | null>(null);
+  const [celebrate, setCelebrate] = useState(true);
+  const [popupOpen, setPopupOpen] = useState(false);
+  const [burstKey, setBurstKey] = useState(0);
   const mutedRef = useRef(false);
+  const celebrateRef = useRef(true);
+  const celebrateLoaded = useRef(false);
+  const pendingRemove = useRef<string | null>(null);
   const canvasRef = useRef<HTMLCanvasElement>(null);
   const stageRef = useRef<HTMLDivElement>(null);
   const rafRef = useRef<number>(0);
@@ -40,6 +48,12 @@ export function SpinWheel({ title, initial, allowRemove = true, storageKey }: { 
   const colorAt = (i: number) => colors[i] ?? SLICE_PALETTE[i % SLICE_PALETTE.length];
 
   useEffect(() => { mutedRef.current = muted; }, [muted]);
+  useEffect(() => { celebrateRef.current = celebrate; }, [celebrate]);
+  useEffect(() => {
+    if (celebrateLoaded.current) { try { localStorage.setItem(CELEBRATE_KEY, celebrate ? "1" : "0"); } catch {} return; }
+    celebrateLoaded.current = true;
+    try { if (localStorage.getItem(CELEBRATE_KEY) === "0") setCelebrate(false); } catch {}
+  }, [celebrate]);
   // Restore saved entries / shared wheel after mount.
   useEffect(() => {
     if (location.hash.startsWith("#wheel=")) {
@@ -104,16 +118,36 @@ export function SpinWheel({ title, initial, allowRemove = true, storageKey }: { 
     } catch {}
   };
 
-  const spin = () => {
+  const fanfare = () => {
+    if (mutedRef.current) return;
+    try {
+      audioRef.current ??= new (window.AudioContext || (window as any).webkitAudioContext)();
+      const ctx = audioRef.current;
+      if (ctx.state === "suspended") void ctx.resume();
+      [523.25, 659.25, 783.99, 1046.5].forEach((freq, i) => {
+        const at = ctx.currentTime + i * 0.09;
+        const o = ctx.createOscillator(), g = ctx.createGain();
+        o.type = "triangle"; o.frequency.value = freq;
+        g.gain.setValueAtTime(0.0001, at);
+        g.gain.exponentialRampToValueAtTime(0.08, at + 0.02);
+        g.gain.exponentialRampToValueAtTime(0.0001, at + (i === 3 ? 0.5 : 0.22));
+        o.connect(g).connect(ctx.destination); o.start(at); o.stop(at + 0.55);
+      });
+    } catch {}
+  };
+
+  const dropEntry = (name: string) => setText(curr => curr.split(/\r?\n/).filter(n => n.trim() !== name).join("\n"));
+
+  const spinList = (source: string[]) => {
     if (spinning) return;
-    if (entries.length < 2) { showToast("Add at least 2 names to spin."); return; }
-    const count = entries.length;
+    if (source.length < 2) { showToast("Add at least 2 names to spin."); return; }
+    const count = source.length;
     const winIdx = secureRandomInt(count);
     const totalDeg = spinRotation(rotation, winIdx, count);
     const start = performance.now(), duration = 3800;
     const startDeg = (rotation * 180) / Math.PI;
     let lastSeg = -1;
-    setSpinning(true); setWinner(null);
+    setSpinning(true); setWinner(null); setPopupOpen(false); pendingRemove.current = null;
     trackToolEvent("wheel_spin");
 
     const animate = (now: number) => {
@@ -127,17 +161,33 @@ export function SpinWheel({ title, initial, allowRemove = true, storageKey }: { 
 
       setSpinning(false);
       // The displayed winner always matches the segment under the pointer.
-      const shown = entries[wheelPointerIndex(curRad, count)] ?? entries[winIdx];
+      const shown = source[wheelPointerIndex(curRad, count)] ?? source[winIdx];
       setWinner(shown);
       // Only the real completed animation time counts towards spinning hours — never idle time.
       recordToolActivity(undefined, (now - start) / 1000);
       trackToolEvent("tool_use"); trackToolEvent("tool_result");
       setHistory(prev => [shown, ...prev].slice(0, 6));
-      if (autoRemove) setTimeout(() => { setText(curr => curr.split(/\r?\n/).filter(n => n.trim() !== shown).join("\n")); }, 900);
+      if (celebrateRef.current) { setBurstKey(k => k + 1); setPopupOpen(true); fanfare(); }
+      if (autoRemove) { if (celebrateRef.current) pendingRemove.current = shown; else setTimeout(() => dropEntry(shown), 900); }
     };
     rafRef.current = requestAnimationFrame(animate);
   };
+  const spin = () => spinList(entries);
   useEffect(() => () => cancelAnimationFrame(rafRef.current), []);
+
+  const closePopup = () => {
+    setPopupOpen(false);
+    const name = pendingRemove.current; pendingRemove.current = null;
+    if (name) dropEntry(name);
+  };
+  const spinAgainFromPopup = () => {
+    const name = pendingRemove.current; pendingRemove.current = null;
+    setPopupOpen(false);
+    if (!name) { spin(); return; }
+    const next = entries.filter(e => e !== name);
+    setText(next.join("\n")); spinList(next);
+  };
+  const removeWinnerFromPopup = () => { pendingRemove.current = null; setPopupOpen(false); removeWinner(); };
 
   const removeEntry = (name: string) => {
     if (spinning) return;
@@ -209,6 +259,11 @@ export function SpinWheel({ title, initial, allowRemove = true, storageKey }: { 
           <button type="button" onClick={() => setMuted(!muted)} aria-label="Toggle sound effects" aria-pressed={!muted}
             className="inline-flex h-11 w-11 items-center justify-center rounded-sm border border-outline-variant bg-surface-container-lowest text-on-surface transition-colors duration-state-change hover:border-primary hover:text-primary">
             <Icon name={muted ? "volume_off" : "volume_up"} className="text-[20px]" />
+          </button>
+          <button type="button" onClick={() => setCelebrate(c => !c)} aria-label="Toggle celebration popup" aria-pressed={celebrate}
+            title={celebrate ? "Celebration popup on" : "Celebration popup off"}
+            className={`inline-flex h-11 w-11 items-center justify-center rounded-sm border border-outline-variant bg-surface-container-lowest transition-colors duration-state-change hover:border-primary ${celebrate ? "text-primary" : "text-on-surface-variant opacity-60"}`}>
+            <Icon name="auto_awesome" className="text-[20px]" />
           </button>
           <button type="button" onClick={reset} disabled={spinning}
             className="inline-flex items-center justify-center gap-gutter-xs rounded-sm border border-outline-variant bg-surface-container-lowest px-gutter-md py-3 font-body text-label-lg text-on-surface transition-colors duration-state-change hover:border-primary hover:text-primary disabled:opacity-50">
@@ -285,6 +340,11 @@ export function SpinWheel({ title, initial, allowRemove = true, storageKey }: { 
           <Icon name="bolt" className="text-[20px] text-accent" />
           <span className="font-body text-body-sm">{toast}</span>
         </div>
+      )}
+
+      {popupOpen && winner && (
+        <WinnerPopup winner={winner} title={title} allowRemove={allowRemove} burstKey={burstKey}
+          onClose={closePopup} onSpinAgain={spinAgainFromPopup} onRemoveWinner={removeWinnerFromPopup} />
       )}
     </div>
   );
