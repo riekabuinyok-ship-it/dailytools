@@ -21,7 +21,7 @@ async function main() {
   }
   const settings: Record<string, string> = {
     "site.name": "DailyTools", "site.tagline": "Everyday tools. One simple destination.",
-    "site.title": "DailyTools — Free Online Tools", "site.description": "Free online tools to calculate your age, unscramble words, generate creative names, spin random wheels and convert units. Fast, free and no sign-up — your inputs stay in your browser.",
+    "site.title": "DailyTools — Free Online Tools for Everyday Tasks", "site.description": "Free online tools to calculate your age, unscramble words, generate names, spin random wheels and convert units. No sign-up — inputs stay in your browser.",
     "site.contactEmail": process.env.ADMIN_EMAIL ?? "", "site.maintenance": "false",
     "homepage.headline": "Everything You Need, All in One Place.",
     "adsense.publisher": process.env.NEXT_PUBLIC_ADSENSE_PUBLISHER_ID ?? "",

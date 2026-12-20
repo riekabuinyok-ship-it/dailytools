@@ -15,8 +15,8 @@ export const CONTENT_TAG = "site-content";
 function defaults(): SiteContent {
   return {
     headline: "Everything You Need, All in One Place.",
-    siteTitle: "DailyTools — Free Online Tools | Age Calculator, Word Tools, Wheels & Converters",
-    siteDescription: "Free online tools to calculate your age, unscramble words, generate creative names, spin random wheels and convert units. Fast, free and no sign-up — your inputs stay in your browser.",
+    siteTitle: "DailyTools — Free Online Tools for Everyday Tasks",
+    siteDescription: "Free online tools to calculate your age, unscramble words, generate names, spin random wheels and convert units. No sign-up — inputs stay in your browser.",
     contactEmail: "", maintenance: false,
     sections: { popular: true, categories: true, allTools: true, why: true, faq: true },
     faqs: HOME_FAQS.map(f => ({ q: f.q, a: f.a })),
