@@ -6,6 +6,7 @@ import { themeInitScript } from "@/lib/theme-script";
 import { AdSlot, AdsenseScript } from "@/components/extras";
 import { AnalyticsTracker, ConsentBanner } from "@/components/analytics-tracker";
 import { getSiteContent } from "@/lib/content";
+import { MATERIAL_ICONS_CSS } from "@/lib/icon-names";
 
 const spaceGrotesk = Space_Grotesk({ subsets: ["latin"], weight: ["600", "700"], variable: "--font-space-grotesk" });
 const instrumentSans = Instrument_Sans({ subsets: ["latin"], weight: ["400", "600"], variable: "--font-instrument-sans" });
@@ -41,8 +42,9 @@ export default async function RootLayout({ children }: { children: React.ReactNo
         <script dangerouslySetInnerHTML={{ __html: themeInitScript }} />
         <link rel="preconnect" href="https://fonts.googleapis.com" />
         <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="anonymous" />
-        {/* Material Symbols Outlined icon font */}
-        <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=block" rel="stylesheet" />
+        {/* Material Symbols Outlined icon font — subset to the icons this site actually uses */}
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="anonymous" />
+        <link href={MATERIAL_ICONS_CSS} rel="stylesheet" />
         <AnalyticsTracker />
         {pub ? <script async src={`https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=${pub}`} crossOrigin="anonymous" /> : <AdsenseScript />}
       </head>
