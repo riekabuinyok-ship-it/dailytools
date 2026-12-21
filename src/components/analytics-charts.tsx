@@ -89,3 +89,21 @@ export function ActivityTrendChart({ data }: { data: { day: string; uses: number
     </ResponsiveContainer>
   );
 }
+
+/** Google Search Console performance over time (real API data only). */
+export function SearchPerformanceChart({ data }: { data: { day: string; clicks: number; impressions: number }[] }) {
+  if (!data.length) return <Empty />;
+  return (
+    <ResponsiveContainer width="100%" height={260}>
+      <AreaChart data={data} margin={{ left: 0, right: 8, top: 8, bottom: 0 }}>
+        <CartesianGrid strokeDasharray="3 3" stroke="rgb(var(--outline-variant))" />
+        <XAxis dataKey="day" {...AXIS} tickFormatter={d => d.slice(5)} />
+        <YAxis {...AXIS} allowDecimals={false} />
+        <Tooltip {...TOOLTIP} />
+        <Legend wrapperStyle={{ fontSize: 12 }} />
+        <Area type="monotone" dataKey="impressions" name="Impressions" stroke="#006591" fill="#006591" fillOpacity={0.15} />
+        <Area type="monotone" dataKey="clicks" name="Clicks" stroke="#0037B0" fill="#0037B0" fillOpacity={0.15} />
+      </AreaChart>
+    </ResponsiveContainer>
+  );
+}

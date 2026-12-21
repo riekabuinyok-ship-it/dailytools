@@ -8,7 +8,8 @@ const ALLOWED_KEYS = new Set([
   "seo.robots", "seo.canonical", "seo.socialImage",
   "adsense.publisher", "adsense.slots.header", "adsense.slots.homepage", "adsense.slots.sidebar", "adsense.slots.footer",
   "analytics.retentionDays", "analytics.countryDetection", "analytics.requireConsent", "reporting.timezone",
-  "GSC_SITE_URL", "GSC_CLIENT_EMAIL", "GSC_PRIVATE_KEY", "BING_SITE_VERIFICATION",
+  // Search Console property only. OAuth tokens and metadata are written exclusively by the OAuth callback.
+  "GSC_SITE_URL", "BING_SITE_VERIFICATION",
 ]);
 export async function POST(req: Request) {
   const auth = requireAdmin(req); if (auth instanceof NextResponse) return auth;

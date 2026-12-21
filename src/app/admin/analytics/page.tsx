@@ -5,7 +5,7 @@ import { SESSION_COOKIE, verifySession } from "@/lib/auth";
 import { getPrisma } from "@/lib/prisma";
 import { countryName, getCountries, getDailySeries, getDevices, getNewVsReturning, getOverview, getSearchAnalytics, getSources, getToolStats, type Range } from "@/lib/analytics-server";
 import { isGscConfigured, getSearchAnalytics as gscQuery } from "@/lib/gsc";
-import { DailyTrafficChart, DistributionPie, SourceBarChart, ToolUsageChart } from "@/components/analytics-charts";
+import { DailyTrafficChart, DistributionPie, SearchPerformanceChart, SourceBarChart, ToolUsageChart } from "@/components/analytics-charts";
 import { LiveActivityPanel, ToolsTable } from "@/components/analytics-tables";
 import { Icon } from "@/components/icon";
 
@@ -60,18 +60,29 @@ export default async function AdminAnalyticsPage({ searchParams }: { searchParam
       ])
     : [null, null, null, null, null, null, null, null, false];
 
-  let gsc: { queries: Awaited<ReturnType<typeof gscQuery>>; pages: Awaited<ReturnType<typeof gscQuery>>; error?: string } | null = null;
+  let gsc: { queries: Awaited<ReturnType<typeof gscQuery>>; pages: Awaited<ReturnType<typeof gscQuery>>; daily: Awaited<ReturnType<typeof gscQuery>>; error?: string } | null = null;
   if (gscReady) {
     try {
       const startDate = range.from.toISOString().slice(0, 10);
       const endDate = new Date(range.to.getTime() - 86400000).toISOString().slice(0, 10);
-      const [queries, pages] = await Promise.all([
+      const [queries, pages, daily] = await Promise.all([
         gscQuery({ startDate, endDate, dimensions: ["query"], rowLimit: 20 }),
         gscQuery({ startDate, endDate, dimensions: ["page"], rowLimit: 20 }),
+        gscQuery({ startDate, endDate, dimensions: ["date"], rowLimit: 400 }),
       ]);
-      gsc = { queries, pages };
-    } catch (e: any) { gsc = { queries: null, pages: null, error: e?.message ?? "Search Console request failed." }; }
+      gsc = { queries, pages, daily };
+    } catch (e: any) { gsc = { queries: null, pages: null, daily: null, error: e?.message ?? "Search Console request failed." }; }
   }
+
+  // Totals come from the daily rows so the figures match the whole period, not just the top queries.
+  const gscTotals = (() => {
+    const rows = gsc?.daily ?? [];
+    if (!rows.length) return null;
+    const clicks = rows.reduce((n, r) => n + r.clicks, 0);
+    const impressions = rows.reduce((n, r) => n + r.impressions, 0);
+    const weightedPosition = rows.reduce((n, r) => n + r.position * r.impressions, 0);
+    return { clicks, impressions, ctr: impressions ? clicks / impressions : 0, position: impressions ? weightedPosition / impressions : 0 };
+  })();
 
   const cards = overview ? [
     { label: "Page views", value: overview.current.pageViews, prev: overview.previous.pageViews },
@@ -219,16 +230,50 @@ export default async function AdminAnalyticsPage({ searchParams }: { searchParam
 
           <section className="mt-section-md rounded border border-outline-variant bg-surface-container-lowest p-gutter-lg">
             <h2 className="font-headline text-title-lg text-on-surface">Google search performance</h2>
-            {gsc?.error && <p className="mt-gutter-xs font-body text-body-sm text-error">{gsc.error}</p>}
             {!gscReady && (
               <p className="mt-gutter-xs font-body text-body-sm text-on-surface-variant">
-                Search Console API is not connected. Add <code>GSC_SITE_URL</code>, <code>GSC_CLIENT_EMAIL</code> and <code>GSC_PRIVATE_KEY</code> (or set them in{" "}
-                <Link href="/admin/settings" className="text-primary underline">Admin settings</Link>) to see impressions, clicks, CTR and average position. Google Analytics alone does not provide organic search queries.
+                Google Search Console is not connected, so no search data is shown. Connect your Google account in{" "}
+                <Link href="/admin/settings" className="text-primary underline">Admin settings</Link> to see impressions, clicks, CTR and average position. Google Analytics alone does not provide organic search queries.
               </p>
             )}
-            {gsc?.queries && (
+            {gsc?.error && (
+              <p role="alert" className="mt-gutter-xs font-body text-body-sm text-error">
+                {gsc.error}{" "}
+                <Link href="/admin/settings" className="text-primary underline">Open integration settings</Link>
+              </p>
+            )}
+            {gsc && !gsc.error && gscTotals && (
+              <div className="mt-gutter-md grid grid-cols-2 gap-gutter-md lg:grid-cols-4">
+                {[
+                  { label: "Total clicks", value: gscTotals.clicks.toLocaleString() },
+                  { label: "Total impressions", value: gscTotals.impressions.toLocaleString() },
+                  { label: "Average CTR", value: `${(gscTotals.ctr * 100).toFixed(1)}%` },
+                  { label: "Average position", value: gscTotals.position.toFixed(1) },
+                ].map(c => (
+                  <div key={c.label} className="rounded border border-outline-variant bg-surface-container-low p-gutter-md">
+                    <p className="font-mono text-label-sm uppercase text-on-surface-variant">{c.label}</p>
+                    <p className="mt-1 font-headline text-headline-md tabular-nums text-on-surface">{c.value}</p>
+                  </div>
+                ))}
+              </div>
+            )}
+            {gsc && !gsc.error && !gscTotals && (
+              <p className="mt-gutter-xs font-body text-body-sm text-on-surface-variant">
+                Google Search Console is connected, but it has no data for {label}. Nothing is shown until Google reports real figures.
+              </p>
+            )}
+            {gsc && !gsc.error && gscTotals && (
+              <div className="mt-gutter-md">
+                <h3 className="font-headline text-title-md text-on-surface">Performance over time</h3>
+                <div className="mt-gutter-sm">
+                  <SearchPerformanceChart data={(gsc.daily ?? []).map(r => ({ day: r.keys[0], clicks: r.clicks, impressions: r.impressions }))} />
+                </div>
+              </div>
+            )}
+            {gsc?.queries && gsc.queries.length > 0 && (
               <div className="mt-gutter-md overflow-x-auto">
-                <table className="w-full border-collapse text-left">
+                <h3 className="font-headline text-title-md text-on-surface">Search queries</h3>
+                <table className="mt-gutter-sm w-full border-collapse text-left">
                   <thead className="border-b border-outline-variant"><tr>{["Query", "Clicks", "Impressions", "CTR", "Position"].map(h => <th key={h} className="px-3 py-2 font-mono text-label-sm uppercase text-on-surface-variant">{h}</th>)}</tr></thead>
                   <tbody className="divide-y divide-outline-variant">
                     {gsc.queries.map(r => (
