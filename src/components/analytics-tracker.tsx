@@ -43,9 +43,12 @@ export function ConsentBanner() {
   }, []);
   if (state === "hidden") return null;
 
-  const decide = async (analytics: boolean) => {
+  const decide = async (granted: boolean) => {
     const { setConsent } = await import("@/lib/analytics");
-    setConsent(analytics);
+    const hadConsent = getConsent() !== null;
+    setConsent(granted, granted);
+    // Withdrawing after consent was given must stop scripts that are already loaded, so reload.
+    if (hadConsent && !granted) { window.location.reload(); return; }
     setState("hidden");
   };
 
@@ -53,15 +56,15 @@ export function ConsentBanner() {
     <div className="fixed inset-x-0 bottom-0 z-50 border-t border-outline-variant bg-surface-container-lowest p-gutter-md shadow-lg" role="dialog" aria-label="Privacy choices">
       <div className="mx-auto flex max-w-7xl flex-col gap-gutter-md lg:flex-row lg:items-center lg:justify-between">
         <p className="font-body text-body-sm text-on-surface-variant">
-          Your tool inputs stay on your device. We collect anonymous usage statistics to improve DailyTools, and count page views with an anonymous session identifier. Analytics and advertising cookies load only with your consent.{" "}
+          Your tool inputs stay on your device. We collect anonymous usage statistics to improve DailyTools, and count page views with an anonymous session identifier. Analytics and advertising cookies — including Google ads — load only with your consent.{" "}
           <a href="/privacy-policy" className="text-primary underline">Privacy Policy</a>
         </p>
         <div className="flex shrink-0 flex-wrap gap-gutter-sm">
           <button type="button" onClick={() => decide(false)} className="rounded-sm border border-outline-variant bg-surface-container-lowest px-gutter-md py-2 font-body text-label-lg text-on-surface transition-colors duration-state-change hover:border-primary hover:text-primary">
-            {state === "manage" ? "Withdraw consent" : "Reject analytics"}
+            {state === "manage" ? "Withdraw consent" : "Reject"}
           </button>
           <button type="button" onClick={() => decide(true)} className="rounded-sm bg-primary px-gutter-md py-2 font-body text-label-lg text-on-primary transition-colors duration-state-change hover:bg-primary-container">
-            Accept analytics
+            Accept analytics &amp; ads
           </button>
         </div>
       </div>

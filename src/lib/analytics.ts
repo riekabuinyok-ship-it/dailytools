@@ -12,21 +12,39 @@ const VISITOR_KEY = "dt-visitor-id";
 const FIRST_VISIT_KEY = "dt-first-visit";
 export const SESSION_TIMEOUT_MS = 30 * 60 * 1000; // 30 minutes of inactivity ends a session
 
-export type Consent = { analytics: boolean; updatedAt: string };
+export type Consent = { analytics: boolean; ads: boolean; updatedAt: string };
 export const CONSENT_EVENT = "dt-consent-change";
 
+/**
+ * Reads the stored decision. Consents saved before advertising was added have no `ads` field;
+ * they are treated as "advertising not granted" so ads never load without an explicit decision.
+ */
 export function getConsent(): Consent | null {
   if (typeof window === "undefined") return null;
-  try { const raw = localStorage.getItem(CONSENT_KEY); return raw ? (JSON.parse(raw) as Consent) : null; } catch { return null; }
+  try {
+    const raw = localStorage.getItem(CONSENT_KEY);
+    if (!raw) return null;
+    const parsed = JSON.parse(raw) as Partial<Consent>;
+    if (typeof parsed?.analytics !== "boolean") return null;
+    return {
+      analytics: parsed.analytics,
+      ads: parsed.ads === true,
+      updatedAt: typeof parsed.updatedAt === "string" ? parsed.updatedAt : new Date().toISOString(),
+    };
+  } catch { return null; }
 }
-export function setConsent(analytics: boolean): void {
+
+/** One decision covers analytics and advertising; `ads` defaults to the same value as `analytics`. */
+export function setConsent(analytics: boolean, ads: boolean = analytics): void {
   if (typeof window === "undefined") return;
-  const value: Consent = { analytics, updatedAt: new Date().toISOString() };
+  const value: Consent = { analytics, ads, updatedAt: new Date().toISOString() };
   try { localStorage.setItem(CONSENT_KEY, JSON.stringify(value)); } catch {}
   if (!analytics) { try { localStorage.removeItem(VISITOR_KEY); } catch {} }
   window.dispatchEvent(new CustomEvent(CONSENT_EVENT, { detail: value }));
 }
 export function hasAnalyticsConsent(): boolean { return getConsent()?.analytics === true; }
+/** Google AdSense (Auto ads) loads only when this is true. */
+export function hasAdsConsent(): boolean { return getConsent()?.ads === true; }
 
 function randomId(): string {
   try { return crypto.randomUUID(); } catch { return `${Date.now().toString(36)}-${secureRandomInt(1e9).toString(36)}`; }

@@ -108,14 +108,15 @@ describe("OAuth configuration", () => {
 
   it("accepts only the exact callback path", () => {
     const prev = process.env.NODE_ENV;
-    process.env.NODE_ENV = "production";
+    const setNodeEnv = (value: string | undefined) => Object.defineProperty(process.env, "NODE_ENV", { value, configurable: true, writable: true });
+    setNodeEnv("production");
     expect(isValidRedirectUri("https://www.dailytools.art/api/admin/gsc/callback")).toBe(true);
     expect(isValidRedirectUri("http://www.dailytools.art/api/admin/gsc/callback")).toBe(false); // no http in production
     expect(isValidRedirectUri("https://www.dailytools.art/api/admin/gsc/callback/extra")).toBe(false);
     expect(isValidRedirectUri("https://evil.example/api/admin/gsc/callback")).toBe(true); // path is what matters; host is set by env
     expect(isValidRedirectUri("https://user:pass@www.dailytools.art/api/admin/gsc/callback")).toBe(false);
     expect(isValidRedirectUri("not-a-url")).toBe(false);
-    process.env.NODE_ENV = prev;
+    setNodeEnv(prev);
   });
 
   it("uses the read-only Search Console scope", () => {

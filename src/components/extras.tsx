@@ -2,7 +2,8 @@
 import Link from "next/link";
 import { CATEGORIES, type ToolDef } from "@/data/tools";
 import { CATEGORY_ICON, Icon } from "@/components/icon";
-import { useEffect, useRef } from "react";
+import { useEffect, useRef, useState } from "react";
+import { CONSENT_EVENT, hasAdsConsent } from "@/lib/analytics";
 
 export function CategoryIcon({ slug, className = "text-[20px]" }: { slug: string; className?: string }) {
   return <Icon name={CATEGORY_ICON[slug] ?? "handyman"} className={className} />;
@@ -33,15 +34,22 @@ export function ToolCard({ tool }: { tool: ToolDef }) {
     </Link>
   );
 }
-/** Google AdSense slot. Renders nothing unless a publisher ID + slot are configured (no fake ads). */
+/** Google AdSense slot. Renders nothing unless a publisher ID + slot are configured AND advertising consent was given. */
 export function AdSlot({ slot, placement }: { slot?: string; placement: string }) {
   const publisher = process.env.NEXT_PUBLIC_ADSENSE_PUBLISHER_ID;
   const ref = useRef<HTMLDivElement>(null);
+  const [allowed, setAllowed] = useState(false);
   useEffect(() => {
-    if (!publisher || !slot) return;
+    setAllowed(hasAdsConsent());
+    const onChange = () => setAllowed(hasAdsConsent());
+    window.addEventListener(CONSENT_EVENT, onChange);
+    return () => window.removeEventListener(CONSENT_EVENT, onChange);
+  }, []);
+  useEffect(() => {
+    if (!publisher || !slot || !allowed) return;
     try { ((window as any).adsbygoogle = (window as any).adsbygoogle || []).push({}); } catch {}
-  }, [publisher, slot]);
-  if (!publisher || !slot) return null;
+  }, [publisher, slot, allowed]);
+  if (!publisher || !slot || !allowed) return null;
   return (
     <div ref={ref} className="my-gutter-lg overflow-hidden rounded border border-outline-variant p-2 text-center" aria-label={`${placement} advertisement`}>
       <ins className="adsbygoogle" style={{ display: "block" }} data-ad-client={publisher} data-ad-slot={slot} data-ad-format="auto" data-full-width-responsive="true" />

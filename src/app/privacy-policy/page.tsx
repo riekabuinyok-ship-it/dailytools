@@ -33,7 +33,7 @@ export default function PrivacyPage() {
             <li><strong>Retention:</strong> raw events are deleted after the configured retention period (180 days by default); daily aggregates are kept longer.</li>
           </ul>
           <h2>Advertising</h2>
-          <p>If Google AdSense is enabled, Google and its partners may use cookies (including the DoubleClick DART cookie) to serve ads based on your visits to this and other websites. You can opt out of personalized advertising via Google Ads Settings. Ads are only shown in designated placements, never inside interactive tool controls.</p>
+          <p>When you accept the cookie banner, DailyTools loads Google AdSense. Google and its partners may use cookies (including the DoubleClick DART cookie) to serve ads based on your visits to this and other websites. You can opt out of personalized advertising via Google Ads Settings. Ads are placed automatically by Google (Auto ads), so individual positions are chosen by Google rather than by us; they never require anything you type into a tool. If you reject or withdraw consent, the AdSense script is not loaded.</p>
           <h2>Cookies</h2>
           <p>See our <a href="/cookie-policy">Cookie Policy</a> for a breakdown. Essential cookies (such as the secure admin session) cannot be disabled without breaking those features.</p>
           <h2>Your rights &amp; contact</h2>

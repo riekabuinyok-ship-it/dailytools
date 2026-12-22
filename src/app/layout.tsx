@@ -3,8 +3,9 @@ import { Instrument_Sans, Space_Grotesk, Space_Mono } from "next/font/google";
 import "./globals.css";
 import { Footer, Header } from "@/components/layout";
 import { themeInitScript } from "@/lib/theme-script";
-import { AdSlot, AdsenseScript } from "@/components/extras";
+import { AdSlot } from "@/components/extras";
 import { AnalyticsTracker, ConsentBanner } from "@/components/analytics-tracker";
+import { AdsenseLoader } from "@/components/adsense-loader";
 import { getSiteContent } from "@/lib/content";
 
 const spaceGrotesk = Space_Grotesk({ subsets: ["latin"], weight: ["600", "700"], variable: "--font-space-grotesk" });
@@ -41,7 +42,8 @@ export default async function RootLayout({ children }: { children: React.ReactNo
         <script dangerouslySetInnerHTML={{ __html: themeInitScript }} />
         {/* Icons are inline SVG (Lucide) — no icon font request. Text fonts are self-hosted by next/font. */}
         <AnalyticsTracker />
-        {pub ? <script async src={`https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=${pub}`} crossOrigin="anonymous" /> : <AdsenseScript />}
+        {/* AdSense (Auto ads) is injected only after advertising consent — see AdsenseLoader */}
+        <AdsenseLoader publisherId={pub ?? ""} />
       </head>
       <body className="min-h-screen bg-surface font-body text-on-surface antialiased selection:bg-secondary-container selection:text-on-secondary-container">
         <a href="#main" className="sr-only focus:not-sr-only focus:absolute focus:left-4 focus:top-4 focus:z-50 focus:rounded-sm focus:bg-primary focus:px-4 focus:py-2 focus:text-on-primary">Skip to content</a>
