@@ -4,6 +4,7 @@ import { CATEGORIES, type ToolDef } from "@/data/tools";
 import { CATEGORY_ICON, Icon } from "@/components/icon";
 import { useEffect, useRef, useState } from "react";
 import { CONSENT_EVENT, hasAdsConsent } from "@/lib/analytics";
+import { adsenseClientId } from "@/lib/adsense";
 
 export function CategoryIcon({ slug, className = "text-[20px]" }: { slug: string; className?: string }) {
   return <Icon name={CATEGORY_ICON[slug] ?? "handyman"} className={className} />;
@@ -36,7 +37,7 @@ export function ToolCard({ tool }: { tool: ToolDef }) {
 }
 /** Google AdSense slot. Renders nothing unless a publisher ID + slot are configured AND advertising consent was given. */
 export function AdSlot({ slot, placement }: { slot?: string; placement: string }) {
-  const publisher = process.env.NEXT_PUBLIC_ADSENSE_PUBLISHER_ID;
+  const publisher = adsenseClientId(process.env.NEXT_PUBLIC_ADSENSE_PUBLISHER_ID);
   const ref = useRef<HTMLDivElement>(null);
   const [allowed, setAllowed] = useState(false);
   useEffect(() => {
